@@ -1,0 +1,313 @@
+import { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, FolderCode, LayoutGrid, List } from 'lucide-react';
+import type { Locale, ProjectCategory, ProjectItem } from '../types/portfolio';
+import { UI_COPY } from '../data/site';
+import { PROJECTS } from '../data/projects';
+import { ProjectArtwork } from './ProjectArtwork';
+import { GamesCatalog } from './GamesCatalog';
+
+interface ProjectsSectionProps {
+  locale: Locale;
+  onSelectProject: (project: ProjectItem) => void;
+  onNotify: (msg: string) => void;
+}
+
+type CategoryFilter = 'all' | ProjectCategory;
+type ViewMode = 'grid' | 'index';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function ProjectsSection({ locale, onSelectProject, onNotify }: ProjectsSectionProps) {
+  const copy = UI_COPY[locale].work;
+  const [category, setCategory] = useState<CategoryFilter>('all');
+  const [viewMode, setViewMode] = useState<ViewMode>('grid');
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  const categories: CategoryFilter[] = ['all', 'web', 'ai', 'game', 'mobile'];
+
+  const filtered = useMemo(() => {
+    if (category === 'all') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === category);
+  }, [category]);
+
+  const hasShowcaseSlots = PROJECTS.some((p) => p.status === 'showcase-slot');
+
+  return (
+    <section id="work" className="relative border-t border-[#f4f0e8]/8 py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        {/* Section Header */}
+        <div className="flex flex-col justify-between gap-8">
+          <div className="max-w-2xl">
+            <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#d89b5b] uppercase">
+              {copy.kicker}
+            </p>
+            <h2 className="mt-4 text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#f4f0e8] sm:text-5xl">
+              {copy.title}{' '}
+              <span className="font-serif-editorial font-normal italic text-[#d89b5b]">
+                {copy.titleAccent}
+              </span>
+              {copy.titleSuffix.startsWith('.') ? copy.titleSuffix : ` ${copy.titleSuffix}`}
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#a19c93]">{copy.subtitle}</p>
+          </div>
+
+          {/* Controls: Category Filter + Grid/Index Toggle */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#f4f0e8]/10 bg-[#101014] p-1">
+              {categories.map((cat) => {
+                const active = category === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                      active ? 'text-[#09090b]' : 'text-[#a19c93] hover:text-[#f4f0e8]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="work-category-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#f4f0e8]"
+                      />
+                    )}
+                    <span className="relative z-10">{copy.categories[cat]}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              role="group"
+              aria-label="View mode"
+              className="flex items-center rounded-full border border-[#f4f0e8]/10 bg-[#101014] p-1"
+            >
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
+                  viewMode === 'grid'
+                    ? 'bg-[#f4f0e8]/12 text-[#f4f0e8]'
+                    : 'text-[#65625b] hover:text-[#a19c93]'
+                }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" />
+                <span>{copy.viewGrid}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('index')}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
+                  viewMode === 'index'
+                    ? 'bg-[#f4f0e8]/12 text-[#f4f0e8]'
+                    : 'text-[#65625b] hover:text-[#a19c93]'
+                }`}
+              >
+                <List className="h-3.5 w-3.5" />
+                <span>{copy.viewIndex}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Projects Content */}
+        <AnimatePresence mode="wait">
+          {viewMode === 'grid' ? (
+            <motion.div
+              key="grid-view"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2"
+            >
+              {filtered.map((project, idx) => (
+                <motion.article
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.55, delay: idx * 0.06, ease: EASE }}
+                  onClick={() => onSelectProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectProject(project);
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${project.title[locale]} — ${copy.openCase}`}
+                  className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#f4f0e8]/10 bg-[#101014] transition-all duration-500 hover:border-[#d89b5b]/45 hover:bg-[#131318] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d89b5b]"
+                >
+                  {/* Visual Stage */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#f4f0e8]/8">
+                    <ProjectArtwork
+                      variant={project.artworkVariant}
+                      accentColor={project.accentColor}
+                      image={project.image}
+                      alt={project.title[locale]}
+                      index={project.index}
+                    />
+
+                    {/* Top badges overlay */}
+                    <div className="absolute inset-x-4 top-4 flex items-center justify-between">
+                      <span className="rounded-full border border-[#f4f0e8]/14 bg-[#09090b]/78 px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-[#f4f0e8] backdrop-blur-md">
+                        {project.index} / {copy.categories[project.category].toUpperCase()}
+                      </span>
+
+                      <span
+                        className={`rounded-full border px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.12em] uppercase backdrop-blur-md ${
+                          project.status === 'live'
+                            ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
+                            : project.status === 'in-progress'
+                              ? 'border-[#d89b5b]/35 bg-[#d89b5b]/15 text-[#d89b5b]'
+                              : 'border-[#f4f0e8]/14 bg-[#09090b]/78 text-[#a19c93]'
+                        }`}
+                      >
+                        {copy.statusLabels[project.status]}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <div className="flex items-start justify-between gap-4">
+                        <h3 className="text-xl font-semibold tracking-[-0.02em] text-[#f4f0e8] transition-colors group-hover:text-[#d89b5b] sm:text-2xl">
+                          {project.title[locale]}
+                        </h3>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#f4f0e8]/12 text-[#a19c93] transition-all duration-300 group-hover:border-[#d89b5b] group-hover:bg-[#d89b5b] group-hover:text-[#09090b]">
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </div>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#a19c93]">
+                        {project.subtitle[locale]}
+                      </p>
+                    </div>
+
+                    <div className="mt-7 border-t border-[#f4f0e8]/8 pt-5">
+                      {/* Tech stack tags */}
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.stack.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-md border border-[#f4f0e8]/8 bg-[#09090b]/70 px-2 py-0.5 font-mono-tech text-[11px] text-[#a19c93]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                        <span className="font-mono-tech text-xs text-[#65625b]">{project.year}</span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="index-view"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="mt-14 overflow-hidden rounded-2xl border border-[#f4f0e8]/10 bg-[#101014]"
+            >
+              {/* Table Header */}
+              <div className="hidden grid-cols-12 border-b border-[#f4f0e8]/10 bg-[#0d0d11] px-6 py-3.5 font-mono-tech text-[10px] tracking-[0.2em] text-[#65625b] uppercase md:grid">
+                <div className="col-span-1">{copy.tableCols.index}</div>
+                <div className="col-span-4">{copy.tableCols.project}</div>
+                <div className="col-span-2">{copy.tableCols.discipline}</div>
+                <div className="col-span-4">{copy.tableCols.stack}</div>
+                <div className="col-span-1 text-right">{copy.tableCols.year}</div>
+              </div>
+
+              <div className="divide-y divide-[#f4f0e8]/8">
+                {filtered.map((project) => {
+                  const isHovered = hoveredId === project.id;
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      onMouseEnter={() => setHoveredId(project.id)}
+                      onMouseLeave={() => setHoveredId(null)}
+                      className="group grid w-full grid-cols-1 items-center gap-3 px-6 py-5 text-left transition-colors hover:bg-[#f4f0e8]/[0.03] md:grid-cols-12"
+                    >
+                      <div className="font-mono-tech text-xs text-[#d89b5b] md:col-span-1">
+                        {project.index}
+                      </div>
+
+                      <div className="md:col-span-4">
+                        <div className="flex items-center gap-2.5">
+                          <span className="text-base font-medium text-[#f4f0e8] transition-colors group-hover:text-[#d89b5b]">
+                            {project.title[locale]}
+                          </span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[#65625b] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#d89b5b]" />
+                        </div>
+                        <p className="mt-1 text-xs text-[#a19c93] line-clamp-1">
+                          {project.subtitle[locale]}
+                        </p>
+                      </div>
+
+                      <div className="md:col-span-2">
+                        <span className="inline-flex rounded-full border border-[#f4f0e8]/10 bg-[#09090b] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#a19c93]">
+                          {copy.categories[project.category]}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5 md:col-span-4">
+                        {project.stack.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md border border-[#f4f0e8]/8 bg-[#09090b]/70 px-2 py-0.5 font-mono-tech text-[11px] text-[#a19c93]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between md:col-span-1 md:justify-end">
+                        <span className="font-mono-tech text-xs text-[#65625b]">{project.year}</span>
+                        {isHovered && (
+                          <span className="hidden h-1.5 w-1.5 rounded-full bg-[#d89b5b] md:ml-2.5 md:inline-block" />
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Published Games Catalog — Mobile (Google Play / iOS) & Web (itch.io) */}
+        <GamesCatalog locale={locale} onNotify={onNotify} />
+
+        {/* Clean architectural slot-readiness strip only if showcase slots exist */}
+        {hasShowcaseSlots && copy.slotNoticeTitle && (
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-[#f4f0e8]/14 bg-[#0d0d11]/70 px-6 py-5 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3.5">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#d89b5b]/30 bg-[#d89b5b]/10 text-[#d89b5b]">
+                <FolderCode className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-sm font-medium text-[#f4f0e8]">{copy.slotNoticeTitle}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#a19c93]">{copy.slotNoticeBody}</p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full border border-[#f4f0e8]/10 bg-[#09090b] px-3 py-1 font-mono-tech text-[11px] text-[#d89b5b]">
+              src/data/projects.ts
+            </span>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

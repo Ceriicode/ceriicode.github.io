@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #09090b;
+    --bg-surface: #101014;
+    --bg-elevated: #16161c;
+    --ink-primary: #f4f0e8;
+    --ink-secondary: #a19c93;
+    --ink-muted: #65625b;
+    --accent-copper: #d89b5b;
+    --accent-copper-soft: rgba(216, 155, 91, 0.14);
+    --line-subtle: rgba(244, 240, 232, 0.08);
+    --line-strong: rgba(244, 240, 232, 0.18);
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(216, 155, 91, 0.28);
+    color: #f4f0e8;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(244, 240, 232, 0.14);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(216, 155, 91, 0.45);
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle architectural coordinate grid overlay */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 240, 232, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 240, 232, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Analog micro-grain texture (CSS SVG data URI, zero external requests) */
+.film-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle horizontal hairline divider */
+.hairline-t {
+  border-top: 1px solid var(--line-subtle);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.hairline-border {
+  border: 1px solid var(--line-subtle);
+}
+
+/* Editorial link underline reveal */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
