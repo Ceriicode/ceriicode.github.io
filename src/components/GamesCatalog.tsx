@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Play } from 'lucide-react';
-import type { GamePlatform, Locale } from '../types/portfolio';
+import { ArrowUpRight, Maximize2, Play, X } from 'lucide-react';
+import type { GameEntry, GamePlatform, Locale } from '../types/portfolio';
 import { GAMES_CATALOG } from '../data/games';
 import { UI_COPY } from '../data/site';
 import { useIsMobile } from '../hooks/useViewport';
@@ -22,9 +22,19 @@ interface GamesCatalogProps {
 export function GamesCatalog({ locale, onNotify, onPlayVideo }: GamesCatalogProps) {
   const copy = UI_COPY[locale].work;
   const [platform, setPlatform] = useState<GamePlatform>('google-play');
+  const [previewGame, setPreviewGame] = useState<GameEntry | null>(null);
   const isMobile = useIsMobile();
 
   const items = GAMES_CATALOG.filter((g) => g.platform === platform);
+
+  useEffect(() => {
+    if (!previewGame) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPreviewGame(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [previewGame]);
 
   const tabs: Array<{
     id: GamePlatform;
@@ -62,6 +72,12 @@ export function GamesCatalog({ locale, onNotify, onPlayVideo }: GamesCatalogProp
       renderEmblem: () => <SpecialSparkIcon className="h-5 w-5 shrink-0" />,
     },
   ];
+
+  const previewCover = previewGame
+    ? isMobile
+      ? (previewGame.imageMobile ?? previewGame.imageDesktop)
+      : (previewGame.imageDesktop ?? previewGame.imageMobile)
+    : undefined;
 
   return (
     <div id="games-catalog" className="mt-20 rounded-2xl border border-[#f4f0e8]/12 bg-[#0d0d12] p-5 sm:p-9">
@@ -128,6 +144,18 @@ export function GamesCatalog({ locale, onNotify, onPlayVideo }: GamesCatalogProp
         </div>
       </div>
 
+      {/* App Store Release Prep Notice */}
+      {platform === 'app-store' && (
+        <div className="mt-6 flex items-center gap-3 rounded-xl border border-[#d89b5b]/25 bg-[#d89b5b]/[0.06] px-4 py-3 text-xs text-[#d6d1c8]">
+          <AppleIcon className="h-4 w-4 shrink-0 text-[#d89b5b]" />
+          <p>
+            {locale === 'tr'
+              ? 'iPhone ve iPad ekran görüntülerini büyütmek için herhangi bir kart görseline tıklayabilirsin — imzalı paketler App Store Connect yayın sürecinde.'
+              : 'Click any card screenshot to inspect full-size iPhone & iPad previews — signed builds are in App Store Connect release prep.'}
+          </p>
+        </div>
+      )}
+
       {/* Cards Grid */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -151,11 +179,11 @@ export function GamesCatalog({ locale, onNotify, onPlayVideo }: GamesCatalogProp
               >
                 <div>
                   {coverSrc && (
-                    <a
-                      href={game.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`media-stage-dark relative block w-full overflow-hidden border-b border-[#f4f0e8]/10 bg-[#09090b] ${
+                    <button
+                      type="button"
+                      onClick={() => setPreviewGame(game)}
+                      aria-label={`${game.title[locale]} — ${locale === 'tr' ? 'Ekran görüntüsünü büyüt' : 'Preview screenshot'}`}
+                      className={`media-stage-dark relative block w-full overflow-hidden border-b border-[#f4f0e8]/10 bg-[#09090b] text-left ${
                         isMobile ? 'aspect-[4/5]' : 'aspect-[16/10]'
                       }`}
                     >
@@ -167,12 +195,16 @@ export function GamesCatalog({ locale, onNotify, onPlayVideo }: GamesCatalogProp
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/70 via-transparent to-transparent"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/75 via-transparent to-transparent"
                       />
+                      <span className="media-overlay-badge absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/82 px-2.5 py-0.5 font-mono-tech text-[9px] tracking-[0.1em] text-[#f4f0e8] backdrop-blur-md transition-colors group-hover:border-[#d89b5b]/60 group-hover:text-[#d89b5b]">
+                        <Maximize2 className="h-2.5 w-2.5" />
+                        <span>{locale === 'tr' ? 'ÖNİZLE' : 'PREVIEW'}</span>
+                      </span>
                       <span className="media-overlay-badge absolute right-2.5 bottom-2.5 rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/80 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] text-[#f4f0e8] backdrop-blur-md">
                         {isMobile ? 'MOBİL 4:5' : 'PC 16:10'}
                       </span>
-                    </a>
+                    </button>
                   )}
 
                   <div className="p-5 pb-0">
@@ -260,6 +292,102 @@ export function GamesCatalog({ locale, onNotify, onPlayVideo }: GamesCatalogProp
             );
           })}
         </motion.div>
+      </AnimatePresence>
+
+      {/* Catalog Screenshot & Details Lightbox */}
+      <AnimatePresence>
+        {previewGame && previewCover && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewGame(null)}
+            className="fixed inset-0 z-[65] flex items-center justify-center bg-black/88 p-4 backdrop-blur-md sm:p-8"
+          >
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="media-stage-dark relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#f4f0e8]/18 bg-[#0c0c10] shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-[#f4f0e8]/10 bg-[#111116] px-5 py-3.5">
+                <div className="min-w-0 pr-3">
+                  <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[#d89b5b] uppercase">
+                    {previewGame.genre[locale]}
+                  </p>
+                  <p className="truncate text-base font-semibold text-[#f4f0e8]">
+                    {previewGame.title[locale]}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewGame(null)}
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#f4f0e8]/16 bg-[#09090b] text-[#f4f0e8] hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="flex items-center justify-center bg-black p-3">
+                <img
+                  src={previewCover}
+                  alt={previewGame.title[locale]}
+                  className="max-h-[58vh] w-auto max-w-full rounded-lg object-contain"
+                />
+              </div>
+
+              <div className="space-y-3 border-t border-[#f4f0e8]/10 bg-[#111116] px-5 py-4">
+                <p className="text-xs leading-relaxed text-[#d6d1c8] sm:text-sm">
+                  {previewGame.summary[locale]}
+                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-wrap gap-1.5">
+                    {previewGame.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border border-[#f4f0e8]/12 bg-[#09090b] px-2 py-0.5 font-mono-tech text-[10px] text-[#a19c93]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {previewGame.video && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const g = previewGame;
+                          setPreviewGame(null);
+                          onPlayVideo({
+                            title: g.title[locale],
+                            subtitle: copy.watchTrailer,
+                            video: g.video!,
+                          });
+                        }}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#d89b5b]/50 bg-[#d89b5b]/15 px-3.5 py-1 text-xs font-medium text-[#d89b5b] hover:bg-[#d89b5b] hover:text-[#09090b]"
+                      >
+                        <Play className="h-3 w-3 fill-current" />
+                        <span>{copy.watchTrailer}</span>
+                      </button>
+                    )}
+                    {previewGame.status === 'live' && previewGame.href && (
+                      <a
+                        href={previewGame.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#f4f0e8] px-4 py-1 text-xs font-semibold text-[#09090b] hover:bg-[#d89b5b]"
+                      >
+                        <span>{previewGame.storeLabel[locale]}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
       </AnimatePresence>
     </div>
   );

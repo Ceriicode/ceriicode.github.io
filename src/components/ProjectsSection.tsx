@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, LayoutGrid, List, Play } from 'lucide-react';
+import { ArrowUpRight, Images, LayoutGrid, List, Play } from 'lucide-react';
 import type { Locale, ProjectCategory, ProjectItem } from '../types/portfolio';
 import { UI_COPY } from '../data/site';
 import { PROJECTS } from '../data/projects';
@@ -212,27 +212,40 @@ export function ProjectsSection({
                         </span>
                       </div>
 
-                      {/* Promo Film Quick Play Pill */}
-                      {project.video && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onPlayVideo({
-                              title: project.title[locale],
-                              subtitle: copy.watchFilm,
-                              video: project.video!,
-                            });
-                          }}
-                          className="media-overlay-badge absolute bottom-4 left-4 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#d89b5b]/60 bg-[#09090b]/88 px-3.5 py-1.5 text-xs font-medium text-[#f4f0e8] shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all hover:scale-[1.03] hover:bg-[#d89b5b] hover:text-[#09090b]"
-                        >
-                          <Play className="h-3.5 w-3.5 fill-current" />
-                          <span>{copy.watchFilm}</span>
-                          <span className="font-mono-tech text-[10px] opacity-80">
-                            {project.video.duration}
+                      {/* Promo Film + Screenshots Quick Pills */}
+                      <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2">
+                        {project.video ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onPlayVideo({
+                                title: project.title[locale],
+                                subtitle: copy.watchFilm,
+                                video: project.video!,
+                              });
+                            }}
+                            className="media-overlay-badge inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#d89b5b]/60 bg-[#09090b]/88 px-3.5 py-1.5 text-xs font-medium text-[#f4f0e8] shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all hover:scale-[1.03] hover:bg-[#d89b5b] hover:text-[#09090b]"
+                          >
+                            <Play className="h-3.5 w-3.5 fill-current" />
+                            <span>{copy.watchFilm}</span>
+                            <span className="font-mono-tech text-[10px] opacity-80">
+                              {project.video.duration}
+                            </span>
+                          </button>
+                        ) : (
+                          <span />
+                        )}
+
+                        {project.gallery && project.gallery.length > 0 && (
+                          <span className="media-overlay-badge inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/84 px-3 py-1 font-mono-tech text-[10px] tracking-[0.12em] text-[#f4f0e8] backdrop-blur-md transition-colors group-hover:border-[#d89b5b]/60 group-hover:text-[#d89b5b]">
+                            <Images className="h-3 w-3" />
+                            <span>
+                              {locale === 'tr' ? 'Görseller & Detay' : 'Screens & Details'}
+                            </span>
                           </span>
-                        </button>
-                      )}
+                        )}
+                      </div>
                     </div>
 
                     {/* Card Body */}

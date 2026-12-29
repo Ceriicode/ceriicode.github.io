@@ -36,6 +36,12 @@ export interface ProjectVideo {
   title?: LocalizedText;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  title: LocalizedText;
+  caption: LocalizedText;
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -49,6 +55,8 @@ export interface ProjectItem {
   /** Masaüstü (yatay) ve mobil (dikey) gerçek ürün kapak görselleri */
   imageDesktop?: string;
   imageMobile?: string;
+  /** Açıklamalı uygulama / ürün ekran görüntüleri galerisi */
+  gallery?: ProjectScreenshot[];
   /** Çift oranlı (16:9 PC + 9:16 Mobil) tanıtım videosu */
   video?: ProjectVideo;
   artworkVariant: ProjectArtworkVariant;

@@ -5,8 +5,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Film,
   Github,
+  Images,
+  Maximize2,
   Monitor,
   Play,
   Smartphone,
@@ -39,10 +43,23 @@ export function ProjectModal({
   const workCopy = UI_COPY[locale].work;
   const isMobile = useIsMobile();
   const [videoMode, setVideoMode] = useState<'desktop' | 'mobile'>(isMobile ? 'mobile' : 'desktop');
+  const [mediaTab, setMediaTab] = useState<'gallery' | 'video'>('gallery');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  const gallery = project?.gallery ?? [];
+  const hasGallery = gallery.length > 0;
+  const hasVideo = Boolean(project?.video);
 
   useEffect(() => {
     setVideoMode(isMobile ? 'mobile' : 'desktop');
   }, [isMobile, project?.id]);
+
+  useEffect(() => {
+    setActiveSlide(0);
+    setLightboxIdx(null);
+    setMediaTab(project?.video ? 'video' : 'gallery');
+  }, [project?.id, project?.video]);
 
   const activeVideoSrc = project?.video
     ? videoMode === 'mobile'
@@ -67,6 +84,22 @@ export function ProjectModal({
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (lightboxIdx !== null && gallery.length > 0) {
+        if (e.key === 'Escape') {
+          setLightboxIdx(null);
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          setLightboxIdx((i) => (i === null ? 0 : (i - 1 + gallery.length) % gallery.length));
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          setLightboxIdx((i) => (i === null ? 0 : (i + 1) % gallery.length));
+          return;
+        }
+        return;
+      }
+
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft' && prevProject) onSelectProject(prevProject);
       if (e.key === 'ArrowRight' && nextProject) onSelectProject(nextProject);
@@ -77,7 +110,10 @@ export function ProjectModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [project, onClose, onSelectProject, prevProject, nextProject]);
+  }, [project, onClose, onSelectProject, prevProject, nextProject, lightboxIdx, gallery.length]);
+
+  const currentShot = gallery[activeSlide] ?? gallery[0];
+  const lightboxShot = lightboxIdx !== null ? gallery[lightboxIdx] : null;
 
   return (
     <AnimatePresence>
@@ -140,9 +176,43 @@ export function ProjectModal({
               </h2>
               <p className="mt-3 text-base text-[#a19c93]">{project.subtitle[locale]}</p>
 
-              {/* Hero Video Player or Architectural Artwork */}
-              {project.video && activeVideoSrc ? (
-                <div className="media-stage-dark mt-7 overflow-hidden rounded-2xl border border-[#f4f0e8]/12 bg-black">
+              {/* Media Stage Switcher (Video vs Annotated Screenshots) */}
+              {hasVideo && hasGallery && (
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setMediaTab('video')}
+                    className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition-all ${
+                      mediaTab === 'video'
+                        ? 'border-[#d89b5b] bg-[#d89b5b] text-[#09090b]'
+                        : 'border-[#f4f0e8]/14 bg-[#14141a] text-[#d6d1c8] hover:border-[#d89b5b]/50'
+                    }`}
+                  >
+                    <Film className="h-3.5 w-3.5" />
+                    <span>
+                      {workCopy.watchFilm} ({project.video?.duration})
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMediaTab('gallery')}
+                    className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition-all ${
+                      mediaTab === 'gallery'
+                        ? 'border-[#d89b5b] bg-[#d89b5b] text-[#09090b]'
+                        : 'border-[#f4f0e8]/14 bg-[#14141a] text-[#d6d1c8] hover:border-[#d89b5b]/50'
+                    }`}
+                  >
+                    <Images className="h-3.5 w-3.5" />
+                    <span>
+                      {locale === 'tr' ? 'Ekran Görüntüleri' : 'Screenshots'} ({gallery.length})
+                    </span>
+                  </button>
+                </div>
+              )}
+
+              {/* Hero Media Stage: Video or Interactive Annotated Screenshot Viewer */}
+              {mediaTab === 'video' && project.video && activeVideoSrc ? (
+                <div className="media-stage-dark mt-4 overflow-hidden rounded-2xl border border-[#f4f0e8]/12 bg-black">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f4f0e8]/10 bg-[#111116] px-4 py-2.5">
                     <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.16em] text-[#d89b5b] uppercase">
                       <Film className="h-3.5 w-3.5" />
@@ -152,13 +222,13 @@ export function ProjectModal({
                     </span>
 
                     <div className="flex items-center gap-2">
-                      <div className="flex items-center rounded-full border border-[#f4f0e8]/14 bg-[#09090b] p-0.5 text-[10px] font-mono-tech">
+                      <div className="flex items-center rounded-full border border-[#f4f0e8]/14 bg-[#09090b] p-0.5 font-mono-tech text-[10px]">
                         <button
                           type="button"
                           onClick={() => setVideoMode('desktop')}
                           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 transition-colors ${
                             videoMode === 'desktop'
-                              ? 'bg-[#d89b5b] text-[#09090b] font-semibold'
+                              ? 'bg-[#d89b5b] font-semibold text-[#09090b]'
                               : 'text-[#a19c93] hover:text-[#f4f0e8]'
                           }`}
                         >
@@ -170,7 +240,7 @@ export function ProjectModal({
                           onClick={() => setVideoMode('mobile')}
                           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 transition-colors ${
                             videoMode === 'mobile'
-                              ? 'bg-[#d89b5b] text-[#09090b] font-semibold'
+                              ? 'bg-[#d89b5b] font-semibold text-[#09090b]'
                               : 'text-[#a19c93] hover:text-[#f4f0e8]'
                           }`}
                         >
@@ -209,6 +279,63 @@ export function ProjectModal({
                           : 'aspect-video w-full bg-black'
                       }
                     />
+                  </div>
+                </div>
+              ) : hasGallery && currentShot ? (
+                <div className="media-stage-dark mt-4 overflow-hidden rounded-2xl border border-[#f4f0e8]/12 bg-[#0a0a0e]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+                    <img
+                      src={currentShot.src}
+                      alt={currentShot.title[locale]}
+                      className="h-full w-full object-contain bg-[#09090b]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIdx(activeSlide)}
+                      aria-label={locale === 'tr' ? 'Tam ekran büyüt' : 'Expand screenshot'}
+                      className="media-overlay-badge absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/85 px-3 py-1.5 text-[11px] font-medium text-[#f4f0e8] backdrop-blur-md transition-colors hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                    >
+                      <Maximize2 className="h-3 w-3" />
+                      <span>{locale === 'tr' ? 'Büyüt' : 'Zoom'}</span>
+                    </button>
+
+                    {gallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveSlide((i) => (i - 1 + gallery.length) % gallery.length)
+                          }
+                          aria-label="Previous screenshot"
+                          className="media-overlay-badge absolute top-1/2 left-3 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/85 text-[#f4f0e8] backdrop-blur-md hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveSlide((i) => (i + 1) % gallery.length)}
+                          aria-label="Next screenshot"
+                          className="media-overlay-badge absolute top-1/2 right-3 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/85 text-[#f4f0e8] backdrop-blur-md hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Active Screenshot Caption */}
+                  <div className="border-t border-[#f4f0e8]/10 bg-[#111116] px-4 py-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-[#f4f0e8]">
+                        {currentShot.title[locale]}
+                      </p>
+                      <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#d89b5b]">
+                        {activeSlide + 1} / {gallery.length}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#a19c93]">
+                      {currentShot.caption[locale]}
+                    </p>
                   </div>
                 </div>
               ) : (
@@ -299,8 +426,59 @@ export function ProjectModal({
                 </div>
               )}
 
+              {/* Annotated Screenshots Grid — Always visible so non-video visitors see every screen & explanation */}
+              {hasGallery && (
+                <div className="mt-9 border-t border-[#f4f0e8]/8 pt-7">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.2em] text-[#d89b5b] uppercase">
+                      <Images className="h-3.5 w-3.5" />
+                      <span>
+                        {locale === 'tr'
+                          ? 'Ekran Görüntüleri & Açıklamalar'
+                          : 'Screenshots & Visual Walkthrough'}
+                      </span>
+                    </h3>
+                    <span className="font-mono-tech text-[10px] text-[#65625b]">
+                      {locale === 'tr' ? 'Büyütmek için tıkla' : 'Click to expand'}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {gallery.map((shot, idx) => (
+                      <button
+                        key={shot.src}
+                        type="button"
+                        onClick={() => setLightboxIdx(idx)}
+                        className="group flex flex-col overflow-hidden rounded-xl border border-[#f4f0e8]/10 bg-[#111116] text-left transition-all duration-300 hover:border-[#d89b5b]/55 hover:bg-[#15151d]"
+                      >
+                        <div className="media-stage-dark relative aspect-[16/10] w-full overflow-hidden border-b border-[#f4f0e8]/8 bg-[#09090b]">
+                          <img
+                            src={shot.src}
+                            alt={shot.title[locale]}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                          <span className="media-overlay-badge absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/85 px-2 py-0.5 font-mono-tech text-[9px] text-[#f4f0e8] backdrop-blur-md">
+                            <Maximize2 className="h-2.5 w-2.5 text-[#d89b5b]" />
+                            <span>0{idx + 1}</span>
+                          </span>
+                        </div>
+                        <div className="p-3.5">
+                          <p className="text-xs font-semibold text-[#f4f0e8] transition-colors group-hover:text-[#d89b5b]">
+                            {shot.title[locale]}
+                          </p>
+                          <p className="mt-1 text-[11px] leading-relaxed text-[#a19c93]">
+                            {shot.caption[locale]}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Narrative Sections */}
-              <div className="mt-9 space-y-8">
+              <div className="mt-9 space-y-8 border-t border-[#f4f0e8]/8 pt-7">
                 <div>
                   <h3 className="font-mono-tech text-[11px] tracking-[0.2em] text-[#d89b5b] uppercase">
                     {copy.overview}
@@ -392,6 +570,85 @@ export function ProjectModal({
               </button>
             </div>
           </motion.div>
+
+          {/* Fullscreen Annotated Screenshot Lightbox */}
+          <AnimatePresence>
+            {lightboxShot && lightboxIdx !== null && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setLightboxIdx(null)}
+                className="fixed inset-0 z-[70] flex items-center justify-center bg-black/92 p-4 backdrop-blur-md sm:p-8"
+              >
+                <motion.div
+                  initial={{ scale: 0.96, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.96, opacity: 0 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="media-stage-dark relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#f4f0e8]/18 bg-[#0c0c10] shadow-2xl"
+                >
+                  <div className="flex items-center justify-between border-b border-[#f4f0e8]/10 bg-[#111116] px-5 py-3">
+                    <div className="min-w-0 pr-3">
+                      <p className="truncate text-sm font-semibold text-[#f4f0e8]">
+                        {lightboxShot.title[locale]}
+                      </p>
+                      <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[#d89b5b]">
+                        {project.title[locale]} · {lightboxIdx + 1} / {gallery.length}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIdx(null)}
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#f4f0e8]/16 bg-[#09090b] text-[#f4f0e8] hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-black p-2 sm:p-4">
+                    <img
+                      src={lightboxShot.src}
+                      alt={lightboxShot.title[locale]}
+                      className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain"
+                    />
+                    {gallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLightboxIdx((i) =>
+                              i === null ? 0 : (i - 1 + gallery.length) % gallery.length
+                            )
+                          }
+                          aria-label="Previous image"
+                          className="media-overlay-badge absolute top-1/2 left-3 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/85 text-[#f4f0e8] hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                        >
+                          <ChevronLeft className="h-5 w-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLightboxIdx((i) => (i === null ? 0 : (i + 1) % gallery.length))
+                          }
+                          aria-label="Next image"
+                          className="media-overlay-badge absolute top-1/2 right-3 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/85 text-[#f4f0e8] hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                        >
+                          <ChevronRight className="h-5 w-5" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="border-t border-[#f4f0e8]/10 bg-[#111116] px-5 py-3.5">
+                    <p className="text-xs leading-relaxed text-[#d6d1c8] sm:text-sm">
+                      {lightboxShot.caption[locale]}
+                    </p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       )}
     </AnimatePresence>

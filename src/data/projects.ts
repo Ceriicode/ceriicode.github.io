@@ -27,6 +27,40 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     imageDesktop: './projects/randevupro-desktop.jpg',
     imageMobile: './projects/randevupro-mobile.jpg',
+    gallery: [
+      {
+        src: './gallery/randevupro-1.jpg',
+        title: { tr: 'Sektör Vitrin & Giriş Ekranı', en: 'Multi-Sector Landing & Overview' },
+        caption: {
+          tr: 'Oto servis, berber, güzellik merkezi ve klinik şablonları tek platformda sade bir vitrinle açılır.',
+          en: 'Auto service, barber, salon, and clinic templates presented through a clean, fast entry interface.',
+        },
+      },
+      {
+        src: './gallery/randevupro-2.jpg',
+        title: { tr: 'Hizmet & Süre Seçimi', en: 'Service & Duration Picker' },
+        caption: {
+          tr: 'Müşteriler işletmenin tanımladığı hizmetleri, fiyatları ve tahmini işlem sürelerini anında görür.',
+          en: 'Customers browse clear service menus with transparent pricing and estimated appointment durations.',
+        },
+      },
+      {
+        src: './gallery/randevupro-3.jpg',
+        title: { tr: 'Çakışmasız Randevu Akışı', en: 'Conflict-Free Booking Flow' },
+        caption: {
+          tr: 'PostgreSQL btree_gist ve KVKK uyumlu RLS sayesinde dolu saatler gizlilik korunarak kapatılır.',
+          en: 'Powered by Postgres btree_gist and strict RLS so busy slots are locked without leaking personal data.',
+        },
+      },
+      {
+        src: './gallery/randevupro-4.jpg',
+        title: { tr: 'İşletme Paneli & Çevrimdışı QR', en: 'Merchant Panel & Offline QR' },
+        caption: {
+          tr: 'Esnaf günlük randevuları, onay durumlarını ve baskıya hazır vektörel QR kodlarını tek ekrandan yönetir.',
+          en: 'Business owners manage daily bookings, approvals, and print-ready vector QR codes from one dashboard.',
+        },
+      },
+    ],
     video: {
       srcDesktop: './videos/randevupro-desktop.mp4',
       srcMobile: './videos/randevupro.mp4',
@@ -69,7 +103,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: { tr: 'Sektör Şablonu', en: 'Verticals' }, value: 'Multi' },
       { label: { tr: 'Çakışma Riski', en: 'Double-Book' }, value: '0%' },
-      { label: { tr: 'Sürüm', en: 'Release' }, value: 'v3.0.5' },
+      { label: { tr: 'Sürüm', en: 'Release' }, value: 'v3.0.6' },
     ],
   },
   {
@@ -90,11 +124,53 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     imageDesktop: './projects/ajandam-desktop.jpg',
     imageMobile: './projects/ajandam-mobile.jpg',
+    gallery: [
+      {
+        src: './gallery/ajandam-1.jpg',
+        title: { tr: 'Dokunsal Günlük Pano & Ahşap Raflar', en: 'Tactile Daily Board & Wooden Shelves' },
+        caption: {
+          tr: 'Görevler renkli kâğıtlar hâlinde panoda yer alır; tamamlanan işler sürüklenip ahşap raflara dizilir.',
+          en: 'Tasks live as tactile sticky notes on the daily board; completed items drag smoothly onto wooden shelves.',
+        },
+      },
+      {
+        src: './gallery/ajandam-2.jpg',
+        title: { tr: 'Görev Detayı & Alt Adım Takibi', en: 'Task Detail & Checklist Steps' },
+        caption: {
+          tr: 'Her kâğıt içinde alt adımlar, öncelik etiketi, hatırlatma saati ve hızlı not düzenleme bulunur.',
+          en: 'Every note supports granular checklist steps, priority labels, scheduled reminders, and rich descriptions.',
+        },
+      },
+      {
+        src: './gallery/ajandam-3.jpg',
+        title: { tr: 'Haftalık Planlama Görünümü', en: 'Weekly Overview Grid' },
+        caption: {
+          tr: 'Haftanın yedi günü sütunlar hâlinde tek bakışta izlenir; bitmeyen görevler sırasını koruyarak devreder.',
+          en: 'All seven days visible side-by-side; unfinished tasks roll over automatically without breaking manual order.',
+        },
+      },
+      {
+        src: './gallery/ajandam-4.jpg',
+        title: { tr: 'Gece Modu & Çıkartma Paleti', en: 'Night Mode & Sticker Palette' },
+        caption: {
+          tr: 'Göz yormayan koyu çalışma teması ve kâğıtların üzerine yerleştirilebilen el çizimi çıkartmalar.',
+          en: 'Eye-friendly dark theme paired with a curated palette of playful stickers you can pin onto any card.',
+        },
+      },
+      {
+        src: './gallery/ajandam-5.jpg',
+        title: { tr: 'Şifreli Yedekler & PIN Güvenliği', en: 'Encrypted Backups & PIN Security' },
+        caption: {
+          tr: 'Otomatik günlük şifreli yedekler, kurtarma kodu ve Cloudflare Workers üzerinde mühürlü PIN doğrulaması.',
+          en: 'Automated encrypted daily snapshots, recovery codes, and key-sealed PIN verification on Cloudflare Workers.',
+        },
+      },
+    ],
     video: {
       srcDesktop: './videos/ajandam.mp4',
       srcMobile: './videos/ajandam-mobile.mp4',
       poster: './videos/ajandam.jpg',
-      duration: '0:18',
+      duration: '0:16',
     },
     artworkVariant: 'planner',
     accentColor: '#C9A46C',
@@ -153,6 +229,32 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     imageDesktop: './projects/noter-qr-desktop.jpg',
     imageMobile: './projects/noter-qr-mobile.jpg',
+    gallery: [
+      {
+        src: './gallery/noter-1.jpg',
+        title: { tr: 'Tek QR ile NBS Form Doldurma', en: 'Instant NBS Form Auto-Fill' },
+        caption: {
+          tr: 'USB QR okuyucu ruhsatı okuttuğu anda plaka, T.C. kimlik ve seri numarası ilgili NBS alanlarına otomatik yazılır.',
+          en: 'Scanning a vehicle registration QR instantly parses and populates plate, ID, and serial fields inside NBS.',
+        },
+      },
+      {
+        src: './gallery/noter-2.jpg',
+        title: { tr: 'ARTES & TNB Ekran Algılama', en: 'ARTES & TNB Context Detection' },
+        caption: {
+          tr: 'Windows UI Automation açık Chrome sekmesini tanır ve yanlış sayfaya veri gönderilmesini tamamen engeller.',
+          en: 'Windows UI Automation verifies the active Chrome tab before filling, preventing accidental cross-screen input.',
+        },
+      },
+      {
+        src: './gallery/noter-3.jpg',
+        title: { tr: 'Sıfır Elle Yazma, Q & F Klavye Uyumlu', en: 'Zero Typing Errors on Q & F Keyboards' },
+        caption: {
+          tr: 'Ayrı iş parçacığında çalışan v6 klavye kancası normal yazımı yavaşlatmadan hatasız aktarım yapar.',
+          en: 'Dedicated-thread v6 keyboard hook delivers zero-error entry without disrupting normal Q or F keyboard typing.',
+        },
+      },
+    ],
     video: {
       srcDesktop: './videos/noter-qr.mp4',
       srcMobile: './videos/noter-qr-mobile.mp4',
@@ -216,6 +318,38 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     imageDesktop: './projects/audit-desktop.jpg',
     imageMobile: './projects/audit-mobile.jpg',
+    gallery: [
+      {
+        src: './gallery/audit-1.jpg',
+        title: { tr: 'Cloudflare Edge & HTTP Güvenlik Başlıkları', en: 'Cloudflare Edge & HTTP Security Headers' },
+        caption: {
+          tr: 'CSP, HSTS, X-Frame-Options, Permissions-Policy ve HTTP metod kısıtlamaları canlı isteklerle doğrulanır.',
+          en: 'Strict CSP, HSTS, frame protection, Permissions-Policy, and method restrictions verified on live responses.',
+        },
+      },
+      {
+        src: './gallery/audit-2.jpg',
+        title: { tr: 'KVKK, Çerez & Kırık Akış Taraması', en: 'KVKK, Cookie & Broken Flow Scan' },
+        caption: {
+          tr: 'Gerçek tarayıcı oturumunda onaysız izleyiciler, eksik aydınlatma metinleri ve çalışmayan iletişim linkleri yakalanır.',
+          en: 'Live browser audits catch unconsented trackers, missing privacy disclosures, and broken contact/WhatsApp flows.',
+        },
+      },
+      {
+        src: './gallery/audit-3.jpg',
+        title: { tr: 'Kanıtlı PDF Rapor & Çalışır Çözüm', en: 'Evidence PDF Report & Working Fix' },
+        caption: {
+          tr: 'Bulgular yalnızca metinle bırakılmaz; sıkılaştırılmış konfigürasyon, otomatik test ve çalışır demo ile teslim edilir.',
+          en: 'Every finding ships with hardened configs, automated security tests, and a working remediated preview.',
+        },
+      },
+    ],
+    video: {
+      srcDesktop: './videos/denetim.mp4',
+      srcMobile: './videos/denetim-mobile.mp4',
+      poster: './videos/denetim.jpg',
+      duration: '0:16',
+    },
     artworkVariant: 'audit',
     accentColor: '#F38020',
     role: {
@@ -273,6 +407,40 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     imageDesktop: './projects/mobil-oyunlar-desktop.jpg',
     imageMobile: './projects/mobil-oyunlar-mobile.jpg',
+    gallery: [
+      {
+        src: './gallery/mobil-1.jpg',
+        title: { tr: "Mira'nın Baloncukları (3–6 Yaş Sayma)", en: "Mira's Bubbles (Ages 3–6 Counting)" },
+        caption: {
+          tr: 'Deniz kızı Mira ile baloncuk çizerek deniz canlılarını saymayı öğreten reklamsız ve çevrimdışı çocuk oyunu.',
+          en: 'Ad-free, offline counting adventure where children draw bubbles with Mira to count sea creatures.',
+        },
+      },
+      {
+        src: './gallery/mobil-2.jpg',
+        title: { tr: 'Ses Köprüsü (ANETİL İlk Okuma)', en: 'Sound Bridge (Early Reading)' },
+        caption: {
+          tr: '1. sınıf harf sırasına göre sesli geri bildirimle hece ve kelime köprüleri kurduran eğitici oyun.',
+          en: 'Curriculum-aligned phonics game guiding early readers to build voiced letter and word bridges.',
+        },
+      },
+      {
+        src: './gallery/mobil-3.jpg',
+        title: { tr: 'Tatlı Terazi (Toplama & Çıkarma)', en: 'Sweet Scale (Math Balance)' },
+        caption: {
+          tr: 'Sıcak pastane atmosferinde teraziyi dengeleyerek temel matematik becerisini somutlaştıran çocuk oyunu.',
+          en: 'Cozy bakery arithmetic game turning addition and subtraction into intuitive physical balance puzzles.',
+        },
+      },
+      {
+        src: './gallery/mobil-4.jpg',
+        title: { tr: 'Kepri: Güneşi Yuvarla (iOS Hazırlık)', en: 'Kepri: Roll the Sun (iOS Prep)' },
+        caption: {
+          tr: 'Dokunmatik fizik tabanlı çok dilli arcade yapım; iPhone ve iPad App Store paketleri hazırlandı.',
+          en: 'Multilingual touch-physics arcade puzzler with signed iPhone & iPad App Store builds ready.',
+        },
+      },
+    ],
     video: {
       srcDesktop: './videos/ceriicode-studio.mp4',
       srcMobile: './videos/ceriicode-studio-mobile.mp4',
@@ -339,6 +507,40 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     imageDesktop: './projects/itch-oyunlar-desktop.jpg',
     imageMobile: './projects/itch-oyunlar-mobile.jpg',
+    gallery: [
+      {
+        src: './gallery/itch-1.jpg',
+        title: { tr: 'Ocak Sönmesin (Cozy Korku & Gizem)', en: 'Keep the Hearth Lit (Cozy Horror)' },
+        caption: {
+          tr: 'Sıcak kulübe atmosferi ile karanlık tehdit arasında denge kuran, çok sonlu HTML5 hayatta kalma macerası.',
+          en: 'Atmospheric cabin survival balancing warmth and encroaching darkness across multiple endings.',
+        },
+      },
+      {
+        src: './gallery/itch-2.jpg',
+        title: { tr: 'Kızıl İlmek (TR / EN Aksiyon & Gizem)', en: 'Crimson Knot (Bilingual Thriller)' },
+        caption: {
+          tr: 'Gerilim dolu karşılaşmalar, stratejik kombo çizgileri ve oyun kolu desteğiyle çift dilli bağımsız yapım.',
+          en: 'Bilingual indie action-thriller with tactical knot mechanics, atmospheric staging, and gamepad support.',
+        },
+      },
+      {
+        src: './gallery/itch-3.jpg',
+        title: { tr: 'İki Kere Çek (1. Şahıs Su Altı Korku)', en: 'Pull Twice (1st-Person Underwater Horror)' },
+        caption: {
+          tr: 'Derin sularda ışık-gölge yönetimi ve karakter seslendirmeleriyle klostrofobik gerilim deneyimi.',
+          en: 'Claustrophobic deep-sea first-person horror combining light cues with voiced storytelling.',
+        },
+      },
+      {
+        src: './gallery/itch-4.jpg',
+        title: { tr: 'Turna: Rüzgârın Sustuğu Gün', en: 'Turna: The Day the Wind Fell Silent' },
+        caption: {
+          tr: 'Özgün müzikleri ve akıcı gökyüzü süzülüş mekanikleriyle şiirsel hikâyeli tarayıcı macerası.',
+          en: 'Poetic story-driven sky flight adventure crafted with warm palettes and bespoke music.',
+        },
+      },
+    ],
     video: {
       srcDesktop: './videos/itch-oyunlar.mp4',
       srcMobile: './videos/itch-oyunlar-mobile.mp4',
@@ -405,11 +607,45 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     imageDesktop: './projects/ozel-projeler-desktop.jpg',
     imageMobile: './projects/ozel-projeler-mobile.jpg',
+    gallery: [
+      {
+        src: './gallery/ozel-1.jpg',
+        title: { tr: "Ezgi'nin Kalp Yolculuğu (Yıldönümü)", en: "Ezgi's Heart Journey (Anniversary)" },
+        caption: {
+          tr: 'Evlilik yıldönümü için sıfırdan tasarlanan, tek linkle telefondan oynanan kalıcı etkileşimli anı hediyesi.',
+          en: 'Custom interactive anniversary journey built from scratch as a permanent single-link keepsake.',
+        },
+      },
+      {
+        src: './gallery/ozel-2.jpg',
+        title: { tr: 'Tuğra: Son Vapur (Kişiye Özel Macera)', en: 'Tuğra: The Last Ferry (Custom Adventure)' },
+        caption: {
+          tr: 'Çocuğun adını, garaj yükseltmelerini ve kendi hikâyesini merkeze alan tarayıcı aksiyon-macera oyunu.',
+          en: 'Personalized browser adventure starring Tuğra by name with custom garage upgrades and touch controls.',
+        },
+      },
+      {
+        src: './gallery/ozel-3.jpg',
+        title: { tr: 'Selim: Zombi Avcısı (Kişiye Özel Aksiyon)', en: 'Selim: Zombie Hunter (Custom Action)' },
+        caption: {
+          tr: 'İsme özel kahraman karakteri, silah yükseltmeleri ve akıcı mobil oynanışla kalıcı hediye deneyimi.',
+          en: 'Bespoke browser action game starring Selim with custom upgrades and instant mobile/desktop play.',
+        },
+      },
+      {
+        src: './gallery/ozel-4.jpg',
+        title: { tr: "Kuzey'in Büyük Koşusu (Kişiye Özel Koşu)", en: "Kuzey's Great Run (Custom Runner)" },
+        caption: {
+          tr: 'Kuzey için özel illüstrasyonlu karakterler ve kolay dokunmatik zıplama mekanikleriyle sonsuz koşu oyunu.',
+          en: 'Custom illustrated endless runner designed personally for Kuzey with responsive touch & keyboard play.',
+        },
+      },
+    ],
     video: {
       srcDesktop: './videos/ozel-projeler.mp4',
       srcMobile: './videos/ozel-projeler-mobile.mp4',
       poster: './projects/ozel-projeler-desktop.jpg',
-      duration: '0:15',
+      duration: '0:18',
     },
     artworkVariant: 'special',
     accentColor: '#E08B7A',
