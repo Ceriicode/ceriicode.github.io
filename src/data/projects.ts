@@ -156,8 +156,8 @@ export const PROJECTS: ProjectItem[] = [
     video: {
       srcDesktop: './videos/noter-qr.mp4',
       srcMobile: './videos/noter-qr-mobile.mp4',
-      poster: './projects/noter-qr-desktop.jpg',
-      duration: '0:16',
+      poster: './videos/noter-qr.jpg',
+      duration: '0:32',
     },
     artworkVariant: 'notary',
     accentColor: '#D89B5B',

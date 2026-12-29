@@ -82,6 +82,9 @@ export interface GameEntry {
   storeLabel: LocalizedText;
   status: 'live' | 'ios-prep';
   href?: string;
+  /** Masaüstü (yatay 16:10) ve mobil (dikey 4:5) gerçek önizleme görselleri */
+  imageDesktop?: string;
+  imageMobile?: string;
   video?: ProjectVideo;
   tags: string[];
   year: string;

@@ -4,6 +4,7 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import type { GamePlatform, Locale } from '../types/portfolio';
 import { GAMES_CATALOG } from '../data/games';
 import { UI_COPY } from '../data/site';
+import { useIsMobile } from '../hooks/useViewport';
 import {
   AppleIcon,
   GooglePlayIcon,
@@ -21,6 +22,7 @@ interface GamesCatalogProps {
 export function GamesCatalog({ locale, onNotify, onPlayVideo }: GamesCatalogProps) {
   const copy = UI_COPY[locale].work;
   const [platform, setPlatform] = useState<GamePlatform>('google-play');
+  const isMobile = useIsMobile();
 
   const items = GAMES_CATALOG.filter((g) => g.platform === platform);
 
@@ -138,37 +140,67 @@ export function GamesCatalog({ locale, onNotify, onPlayVideo }: GamesCatalogProp
         >
           {items.map((game) => {
             const isLive = game.status === 'live' && Boolean(game.href);
+            const coverSrc = isMobile
+              ? (game.imageMobile ?? game.imageDesktop)
+              : (game.imageDesktop ?? game.imageMobile);
 
             return (
               <div
                 key={game.id}
-                className="group flex flex-col justify-between rounded-xl border border-[#f4f0e8]/10 bg-[#111116] p-5 text-left transition-all duration-300 hover:border-[#d89b5b]/50 hover:bg-[#15151c]"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#f4f0e8]/10 bg-[#111116] text-left transition-all duration-300 hover:border-[#d89b5b]/50 hover:bg-[#15151c]"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#d89b5b] uppercase">
-                      {game.genre[locale]}
-                    </span>
-                    <span
-                      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] uppercase ${
-                        isLive
-                          ? 'border-emerald-400/30 bg-emerald-500/12 text-emerald-300'
-                          : 'border-[#d89b5b]/35 bg-[#d89b5b]/12 text-[#d89b5b]'
+                  {coverSrc && (
+                    <a
+                      href={game.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`media-stage-dark relative block w-full overflow-hidden border-b border-[#f4f0e8]/10 bg-[#09090b] ${
+                        isMobile ? 'aspect-[4/5]' : 'aspect-[16/10]'
                       }`}
                     >
-                      {isLive ? (locale === 'tr' ? 'Yayında' : 'Live') : 'iOS'}
-                    </span>
-                  </div>
+                      <img
+                        src={coverSrc}
+                        alt={game.title[locale]}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/70 via-transparent to-transparent"
+                      />
+                      <span className="media-overlay-badge absolute right-2.5 bottom-2.5 rounded-full border border-[#f4f0e8]/20 bg-[#09090b]/80 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] text-[#f4f0e8] backdrop-blur-md">
+                        {isMobile ? 'MOBİL 4:5' : 'PC 16:10'}
+                      </span>
+                    </a>
+                  )}
 
-                  <h4 className="mt-2.5 text-base font-semibold tracking-[-0.015em] text-[#f4f0e8] transition-colors group-hover:text-[#d89b5b]">
-                    {game.title[locale]}
-                  </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#a19c93]">
-                    {game.summary[locale]}
-                  </p>
+                  <div className="p-5 pb-0">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#d89b5b] uppercase">
+                        {game.genre[locale]}
+                      </span>
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] uppercase ${
+                          isLive
+                            ? 'border-emerald-400/30 bg-emerald-500/12 text-emerald-300'
+                            : 'border-[#d89b5b]/35 bg-[#d89b5b]/12 text-[#d89b5b]'
+                        }`}
+                      >
+                        {isLive ? (locale === 'tr' ? 'Yayında' : 'Live') : 'iOS'}
+                      </span>
+                    </div>
+
+                    <h4 className="mt-2.5 text-base font-semibold tracking-[-0.015em] text-[#f4f0e8] transition-colors group-hover:text-[#d89b5b]">
+                      {game.title[locale]}
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-[#a19c93]">
+                      {game.summary[locale]}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-5 space-y-3 border-t border-[#f4f0e8]/8 pt-3.5">
+                <div className="mt-5 space-y-3 border-t border-[#f4f0e8]/8 p-5 pt-3.5">
                   <div className="flex flex-wrap gap-1.5">
                     {game.tags.map((tag) => (
                       <span
