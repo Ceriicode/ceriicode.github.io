@@ -105,6 +105,9 @@ export const PROJECTS: ProjectItem[] = [
       { label: { tr: 'Çakışma Riski', en: 'Double-Book' }, value: '0%' },
       { label: { tr: 'Sürüm', en: 'Release' }, value: 'v3.0.6' },
     ],
+    links: {
+      live: 'https://ceriicode.github.io/randevupro/',
+    },
   },
   {
     id: 'ajandam',

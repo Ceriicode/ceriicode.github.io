@@ -53,9 +53,9 @@ export const LEGAL_COPY: Record<
       kvkk: {
         tabLabel: 'KVKK',
         title: 'KVKK Aydınlatma Metni',
-        updatedAt: 'Son güncelleme: 28 Aralık 2026',
+        updatedAt: 'Son güncelleme: 29 Aralık 2026',
         summary:
-          '6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) m.10 uyarınca, bu kişisel portfolyo sitesinin veri işleme ilkeleri aşağıda şeffaf biçimde sunulmuştur.',
+          '6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) m.10 uyarınca, bu kişisel portfolyo ve proje vitrini sitesinin veri işleme ilkeleri aşağıda şeffaf biçimde sunulmuştur.',
         sections: [
           {
             heading: '1. Veri Sorumlusu',
@@ -67,15 +67,15 @@ export const LEGAL_COPY: Record<
           {
             heading: '2. Hangi Kişisel Veriler İşlenmez?',
             body: [
-              'Bu site statik bir kişisel portfolyo vitrinidir. Site üzerinde üyelik sistemi, iletişim formu veritabanı, reklam piksel kodu, Google Analytics veya üçüncü taraf davranışsal izleyici bulunmaz.',
-              'Yazı tipleri dahi yerel olarak barındırılır; sayfa açılırken dış font veya reklam sunucularına tarayıcı üzerinden IP adresi aktarılmaz.',
+              'Bu site statik bir kişisel portfolyo ve proje vitrinidir. Site üzerinde üyelik sistemi, iletişim formu veritabanı, çevrimiçi ödeme altyapısı, reklam piksel kodu, Google Analytics veya üçüncü taraf davranışsal izleyici bulunmaz.',
+              'Yazı tipleri dahi yerel olarak barındırılır; sayfa açılırken dış font veya reklam sunucularına tarayıcı üzerinden ek istek gönderilmez.',
             ],
           },
           {
-            heading: '3. Doğrudan E-posta ile İletişim Hâlinde İşlenen Veriler',
+            heading: '3. Doğrudan E-posta İletişimi ve Altyapı Aktarımları (KVKK m.5 ve m.9)',
             body: [
-              'Sitede yer alan e-posta adreslerine kendi iradenizle ileti gönderdiğinizde; ad-soyadınız, e-posta adresiniz ve mesaj içeriğiniz yalnızca talebinizi yanıtlamak ve olası iş birliği/proje süreçlerini yürütmek amacıyla işlenir (KVKK m.5/2-c ve m.5/2-f).',
-              'Bu yazışmalar üçüncü kişilere pazarlama amacıyla aktarılmaz; ilgili yazışma amacı sona erdiğinde veya talebiniz üzerine silinir.',
+              'Sitede yer alan e-posta adreslerine kendi iradenizle ileti gönderdiğinizde; ad-soyadınız, e-posta adresiniz ve mesaj içeriğiniz yalnızca talebinizi yanıtlamak ve olası proje/iş birliği süreçlerini yürütmek amacıyla işlenir (KVKK m.5/2-c ve m.5/2-f).',
+              'Site statik dosyaları GitHub Pages (Fastly CDN) altyapısından sunulur; e-posta yazışmaları Gmail üzerinden yürütülür. Bu kapsamda yalnızca teknik erişim güvenliği (IP/TLS bağlantı kayıtları) ve gönüllü e-posta iletimi için yurt dışı barındırma altyapıları kullanılır; verileriniz reklam veya pazarlama amacıyla üçüncü kişilere aktarılmaz.',
             ],
           },
           {
@@ -90,7 +90,7 @@ export const LEGAL_COPY: Record<
       cookies: {
         tabLabel: 'Çerezler',
         title: 'Çerez ve Yerel Depolama Politikası',
-        updatedAt: 'Son güncelleme: 28 Aralık 2026',
+        updatedAt: 'Son güncelleme: 29 Aralık 2026',
         summary:
           'Bu site hiçbir üçüncü taraf çerezi (reklam, profilleme, çapraz site izleme veya analitik) yerleştirmez.',
         sections: [
@@ -120,21 +120,21 @@ export const LEGAL_COPY: Record<
       security: {
         tabLabel: 'Güvenlik',
         title: 'Güvenlik Mimarisi ve Kullanım Koşulları',
-        updatedAt: 'Son güncelleme: 28 Aralık 2026',
+        updatedAt: 'Son güncelleme: 29 Aralık 2026',
         summary:
           'Site, en az ayrıcalık ve sıfır gereksiz dış bağımlılık ilkesiyle güvenlik odaklı olarak yapılandırılmıştır.',
         sections: [
           {
-            heading: '1. Teknik Güvenlik Önlemleri (Cloudflare Edge & OWASP)',
+            heading: '1. Teknik Güvenlik Önlemleri (HTTPS, İzolasyon & Cloudflare Edge Hazırlığı)',
             body: [
-              'Cloudflare Pages güvenlik mimarisi (functions/_middleware.ts + _headers) ile üretim dağıtımında sıkı Content-Security-Policy (CSP), HSTS, X-Frame-Options: DENY, nosniff, Referrer-Policy, Permissions-Policy ve yalnızca GET/HEAD HTTP metot kısıtı uygulanır.',
-              'Tüm dış bağlantılar noopener ve noreferrer korumasıyla yeni sekmede açılır; dinamik HTML enjeksiyonu veya güvensiz eval kullanımı yoktur.',
+              'Site zorunlu HTTPS üzerinden sunulur; sıfır dış izleyici, yerel yazı tipleri, noopener/noreferrer dış bağlantı koruması ve dinamik HTML/eval yasağı ile istemci tarafında en az ayrıcalık uygulanır.',
+              'Kod tabanı ayrıca Cloudflare Pages dağıtımları için hazır functions/_middleware.ts ve _headers güvenlik katmanını (sıkı CSP, HSTS, X-Frame-Options: DENY, Permissions-Policy ve yalnızca GET/HEAD metot kısıtı) içerir.',
             ],
           },
           {
-            heading: '2. Harici Bağlantılar',
+            heading: '2. Harici Bağlantılar ve Marka Bildirimi',
             body: [
-              'GitHub ve itch.io gibi harici platformlara verilen bağlantılar ilgili üçüncü taraf hizmetlerin kendi gizlilik ve güvenlik politikalarına tabidir.',
+              'GitHub, Google Play, App Store ve itch.io gibi harici platformlara verilen bağlantılar ilgili hizmetlerin kendi gizlilik ve güvenlik politikalarına tabidir. Adı geçen üçüncü taraf marka ve logolar ilgili hak sahiplerine aittir.',
             ],
           },
           {
@@ -174,7 +174,7 @@ export const LEGAL_COPY: Record<
       kvkk: {
         tabLabel: 'Privacy / KVKK',
         title: 'Privacy & KVKK Notice',
-        updatedAt: 'Last updated: December 28, 2026',
+        updatedAt: 'Last updated: December 29, 2026',
         summary:
           'Prepared in accordance with Turkish Personal Data Protection Law No. 6698 (KVKK Art. 10) and privacy-by-design principles.',
         sections: [
@@ -188,15 +188,15 @@ export const LEGAL_COPY: Record<
           {
             heading: '2. Zero Passive Data Collection',
             body: [
-              'This portfolio is a static client-side site. It runs no user accounts, database forms, ad pixels, Google Analytics, or behavioral trackers.',
-              'Typography is fully self-hosted—your browser does not leak IP addresses to external font or ad CDNs on page load.',
+              'This portfolio is a static client-side showcase. It runs no user accounts, database forms, online checkout, ad pixels, Google Analytics, or behavioral trackers.',
+              'Typography is fully self-hosted—your browser makes no third-party font or ad requests on page load.',
             ],
           },
           {
-            heading: '3. Voluntary Email Correspondence',
+            heading: '3. Voluntary Email & Hosting Infrastructure (KVKK Art. 5 & 9)',
             body: [
               'If you choose to email the addresses listed on this site, your name, email address, and message content are used solely to respond to your inquiry and discuss potential collaboration.',
-              'Correspondence is never sold or shared with marketing third parties and is deleted upon request once no longer needed.',
+              'Static site files are served over GitHub Pages (Fastly CDN) and voluntary email correspondence runs via Gmail; international hosting infrastructure is used strictly for HTTPS delivery and email transport, never for advertising or marketing resale.',
             ],
           },
           {
@@ -210,7 +210,7 @@ export const LEGAL_COPY: Record<
       cookies: {
         tabLabel: 'Cookies',
         title: 'Cookie & Local Storage Policy',
-        updatedAt: 'Last updated: December 28, 2026',
+        updatedAt: 'Last updated: December 29, 2026',
         summary:
           'This website sets zero third-party cookies—no advertising, profiling, cross-site tracking, or analytics scripts.',
         sections: [
@@ -240,21 +240,21 @@ export const LEGAL_COPY: Record<
       security: {
         tabLabel: 'Security',
         title: 'Security Architecture & Terms',
-        updatedAt: 'Last updated: December 28, 2026',
+        updatedAt: 'Last updated: December 29, 2026',
         summary:
           'Engineered with strict least-privilege browser policies and zero unnecessary external origins.',
         sections: [
           {
-            heading: '1. Hardened HTTP Security Headers',
+            heading: '1. Security Controls (HTTPS, Isolation & Cloudflare Edge Ready)',
             body: [
-              'Production deployments ship with strict Content-Security-Policy (CSP), HSTS, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy (strict-origin-when-cross-origin), and locked-down Permissions-Policy.',
-              'External links enforce rel="noopener noreferrer", and no unsafe dynamic HTML injection is used anywhere in the application.',
+              'Delivered over enforced HTTPS with self-hosted assets, zero third-party trackers, rel="noopener noreferrer" link isolation, and zero dynamic HTML or eval execution.',
+              'The repository also ships ready-to-activate Cloudflare Pages edge security layers (functions/_middleware.ts and _headers) enforcing strict CSP, HSTS, X-Frame-Options: DENY, Permissions-Policy, and GET/HEAD method restriction.',
             ],
           },
           {
-            heading: '2. External Links',
+            heading: '2. External Links & Trademarks',
             body: [
-              'Links to external platforms such as GitHub and itch.io are governed by those platforms’ own privacy and security terms.',
+              'Links to external platforms such as GitHub, Google Play, App Store, and itch.io are governed by their own policies. All third-party product names and marks belong to their respective owners.',
             ],
           },
           {

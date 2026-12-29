@@ -7,9 +7,12 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Copy,
   Film,
   Github,
   Images,
+  Link2,
+  Mail,
   Maximize2,
   Monitor,
   Play,
@@ -17,7 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Locale, ProjectItem } from '../types/portfolio';
-import { UI_COPY } from '../data/site';
+import { SITE_CONFIG, UI_COPY } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { useIsMobile } from '../hooks/useViewport';
 import { GooglePlayIcon, ItchIoIcon } from './PlatformIcons';
@@ -30,6 +33,7 @@ interface ProjectModalProps {
   onClose: () => void;
   onSelectProject: (project: ProjectItem) => void;
   onPlayVideo: (video: ActiveVideoState) => void;
+  onCopyText?: (text: string, feedbackMsg: string) => void;
 }
 
 export function ProjectModal({
@@ -38,6 +42,7 @@ export function ProjectModal({
   onClose,
   onSelectProject,
   onPlayVideo,
+  onCopyText,
 }: ProjectModalProps) {
   const copy = UI_COPY[locale].modal;
   const workCopy = UI_COPY[locale].work;
@@ -425,6 +430,93 @@ export function ProjectModal({
                   )}
                 </div>
               )}
+
+              {/* Direct Project Outreach & Share Link Strip */}
+              {(() => {
+                const contactEmail =
+                  project.category === 'game' || project.category === 'mobile'
+                    ? SITE_CONFIG.emails.games.address
+                    : SITE_CONFIG.emails.studio.address;
+                const subject =
+                  locale === 'tr'
+                    ? `[Ceriicode] ${project.title.tr} hakkında bilgi`
+                    : `[Ceriicode] Inquiry regarding ${project.title.en}`;
+                const templateMsg =
+                  locale === 'tr'
+                    ? `Merhaba Mehmet Bey, portfolyonuzdaki "${project.title.tr}" projesini inceledim. Benzer bir çözüm / demo hakkında bilgi alabilir miyim?`
+                    : `Hi Mehmet, I reviewed "${project.title.en}" on your portfolio and would like to learn more about a similar build or live demo.`;
+                const mailHref = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(templateMsg)}`;
+                const shareUrl = `https://ceriicode.github.io/?proje=${encodeURIComponent(project.id)}`;
+
+                return (
+                  <div className="mt-6 rounded-2xl border border-[#d89b5b]/30 bg-[#d89b5b]/[0.06] p-4 sm:p-5">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[#d89b5b] uppercase">
+                          {locale === 'tr' ? 'HIZLI İLETİŞİM & PAYLAŞIM' : 'QUICK INQUIRY & DIRECT LINK'}
+                        </p>
+                        <p className="mt-1 text-xs text-[#d6d1c8]">
+                          {locale === 'tr'
+                            ? 'Bu proje veya benzeri bir çözüm hakkında bilgi/demo talep etmek ya da doğrudan paylaşmak için:'
+                            : 'Request a demo, ask about a similar solution, or copy a direct link to this project:'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                      <a
+                        href={mailHref}
+                        className="inline-flex min-h-[38px] items-center gap-2 rounded-full bg-[#d89b5b] px-4 py-1.5 text-xs font-semibold text-[#09090b] transition-opacity hover:opacity-90"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        <span>
+                          {locale === 'tr' ? 'Bu proje için bilgi al' : 'Inquire about this project'}
+                        </span>
+                      </a>
+
+                      {onCopyText && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onCopyText(
+                                shareUrl,
+                                locale === 'tr'
+                                  ? `Proje bağlantısı kopyalandı: ?proje=${project.id}`
+                                  : `Direct link copied: ?proje=${project.id}`
+                              )
+                            }
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#f4f0e8]/16 bg-[#14141a] px-3.5 py-1.5 text-xs font-medium text-[#f4f0e8] transition-colors hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                          >
+                            <Link2 className="h-3.5 w-3.5" />
+                            <span>
+                              {locale === 'tr' ? 'Proje Linkini Kopyala' : 'Copy Direct Link'}
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onCopyText(
+                                templateMsg,
+                                locale === 'tr'
+                                  ? 'Hazır talep mesajı panoya kopyalandı'
+                                  : 'Inquiry message copied to clipboard'
+                              )
+                            }
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#f4f0e8]/16 bg-[#14141a] px-3.5 py-1.5 text-xs font-medium text-[#a19c93] transition-colors hover:border-[#d89b5b] hover:text-[#f4f0e8]"
+                          >
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>
+                              {locale === 'tr' ? 'Hazır Mesajı Kopyala' : 'Copy Inquiry Text'}
+                            </span>
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Annotated Screenshots Grid — Always visible so non-video visitors see every screen & explanation */}
               {hasGallery && (

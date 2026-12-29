@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import type { Locale, ProjectItem, ResolvedTheme, ThemePreference } from './types/portfolio';
 import { UI_COPY } from './data/site';
+import { PROJECTS } from './data/projects';
 import { LEGAL_COPY, type LegalTab } from './data/legal';
 import { CursorGlow } from './components/CursorGlow';
 import { Navbar } from './components/Navbar';
@@ -9,13 +10,50 @@ import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
 import { DisciplinesSection } from './components/DisciplinesSection';
 import { ManifestoSection } from './components/ManifestoSection';
+import { ProcessFaqSection } from './components/ProcessFaqSection';
 import { ContactFooter } from './components/ContactFooter';
-import { ProjectModal } from './components/ProjectModal';
-import { CommandPalette } from './components/CommandPalette';
-import { LegalModal } from './components/LegalModal';
 import { PrivacyBanner } from './components/PrivacyBanner';
-import { VideoShowcaseModal, type ActiveVideoState } from './components/VideoShowcaseModal';
 import { Toast } from './components/Toast';
+import type { ActiveVideoState } from './components/VideoShowcaseModal';
+
+const ProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
+const VideoShowcaseModal = lazy(() =>
+  import('./components/VideoShowcaseModal').then((m) => ({ default: m.VideoShowcaseModal }))
+);
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
+);
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
+
+const PROJECT_ALIASES: Record<string, string> = {
+  randevupro: 'randevupro',
+  ajandam: 'ajandam',
+  noter: 'noter-ruhsat-qr',
+  'noter-qr': 'noter-ruhsat-qr',
+  'ruhsat-qr': 'noter-ruhsat-qr',
+  denetim: 'dijital-denetim-analiz',
+  guvenlik: 'dijital-denetim-analiz',
+  mobil: 'ceriicode-mobil-oyunlar',
+  itch: 'ceriicode-itch-koleksiyonu',
+  'ozel-projeler': 'ozel-gunler-kisiye-ozel-oyunlar',
+  ozel: 'ozel-gunler-kisiye-ozel-oyunlar',
+};
+
+function findProjectFromLocation(): ProjectItem | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  let key = (params.get('proje') || params.get('project') || '').trim().toLowerCase();
+  if (!key && window.location.hash.startsWith('#proje/')) {
+    key = decodeURIComponent(window.location.hash.slice('#proje/'.length)).trim().toLowerCase();
+  }
+  if (!key) return null;
+  const mapped = PROJECT_ALIASES[key] ?? key;
+  return PROJECTS.find((p) => p.id.toLowerCase() === mapped || p.slug.toLowerCase() === mapped) ?? null;
+}
 
 export function App() {
   const [locale, setLocale] = useState<Locale>(() => {
@@ -52,7 +90,9 @@ export function App() {
     }
   });
 
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(() =>
+    findProjectFromLocation()
+  );
   const [activeVideo, setActiveVideo] = useState<ActiveVideoState | null>(null);
   const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -67,6 +107,22 @@ export function App() {
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
     }, 2600);
+  }, []);
+
+  const handleSelectProject = useCallback((project: ProjectItem | null) => {
+    setSelectedProject(project);
+    try {
+      const url = new URL(window.location.href);
+      if (project) {
+        url.searchParams.set('proje', project.id);
+      } else {
+        url.searchParams.delete('proje');
+        url.searchParams.delete('project');
+      }
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    } catch {
+      // ignore history errors in sandboxed iframes
+    }
   }, []);
 
   const handleSetLocale = useCallback(
@@ -128,13 +184,13 @@ export function App() {
     showToast(LEGAL_COPY[locale].resetStorageDone);
   }, [locale, showToast]);
 
-  const handleCopyEmail = useCallback(
-    (email: string) => {
-      const done = () => showToast(`${UI_COPY[locale].contact.toastCopied}: ${email}`);
+  const copyToClipboard = useCallback(
+    (text: string, feedbackMsg: string) => {
+      const done = () => showToast(feedbackMsg);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(done).catch(() => {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
           const ta = document.createElement('textarea');
-          ta.value = email;
+          ta.value = text;
           ta.style.position = 'fixed';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
@@ -147,7 +203,14 @@ export function App() {
         done();
       }
     },
-    [locale, showToast]
+    [showToast]
+  );
+
+  const handleCopyEmail = useCallback(
+    (email: string) => {
+      copyToClipboard(email, `${UI_COPY[locale].contact.toastCopied}: ${email}`);
+    },
+    [locale, copyToClipboard]
   );
 
   useEffect(() => {
@@ -205,12 +268,13 @@ export function App() {
           />
           <ProjectsSection
             locale={locale}
-            onSelectProject={setSelectedProject}
+            onSelectProject={handleSelectProject}
             onPlayVideo={setActiveVideo}
             onNotify={showToast}
           />
           <DisciplinesSection locale={locale} />
           <ManifestoSection locale={locale} />
+          <ProcessFaqSection locale={locale} />
         </main>
 
         <ContactFooter
@@ -220,39 +284,50 @@ export function App() {
           onNotify={showToast}
         />
 
-        <ProjectModal
-          project={selectedProject}
-          locale={locale}
-          onClose={() => setSelectedProject(null)}
-          onSelectProject={setSelectedProject}
-          onPlayVideo={setActiveVideo}
-        />
+        <Suspense fallback={null}>
+          {selectedProject && (
+            <ProjectModal
+              project={selectedProject}
+              locale={locale}
+              onClose={() => handleSelectProject(null)}
+              onSelectProject={handleSelectProject}
+              onPlayVideo={setActiveVideo}
+              onCopyText={copyToClipboard}
+            />
+          )}
 
-        <VideoShowcaseModal
-          active={activeVideo}
-          locale={locale}
-          onClose={() => setActiveVideo(null)}
-        />
+          {activeVideo && (
+            <VideoShowcaseModal
+              active={activeVideo}
+              locale={locale}
+              onClose={() => setActiveVideo(null)}
+            />
+          )}
 
-        <LegalModal
-          activeTab={legalTab}
-          locale={locale}
-          onChangeTab={setLegalTab}
-          onClose={() => setLegalTab(null)}
-          onClearLocalData={handleClearLocalData}
-        />
+          {legalTab && (
+            <LegalModal
+              activeTab={legalTab}
+              locale={locale}
+              onChangeTab={setLegalTab}
+              onClose={() => setLegalTab(null)}
+              onClearLocalData={handleClearLocalData}
+            />
+          )}
 
-        <CommandPalette
-          open={paletteOpen}
-          locale={locale}
-          resolvedTheme={resolvedTheme}
-          onClose={() => setPaletteOpen(false)}
-          onSelectProject={setSelectedProject}
-          onToggleLocale={handleToggleLocale}
-          onToggleTheme={handleToggleTheme}
-          onCopyEmail={handleCopyEmail}
-          onOpenLegal={setLegalTab}
-        />
+          {paletteOpen && (
+            <CommandPalette
+              open={paletteOpen}
+              locale={locale}
+              resolvedTheme={resolvedTheme}
+              onClose={() => setPaletteOpen(false)}
+              onSelectProject={handleSelectProject}
+              onToggleLocale={handleToggleLocale}
+              onToggleTheme={handleToggleTheme}
+              onCopyEmail={handleCopyEmail}
+              onOpenLegal={setLegalTab}
+            />
+          )}
+        </Suspense>
 
         <PrivacyBanner
           visible={!privacyAck && !legalTab && !selectedProject && !activeVideo && !paletteOpen}

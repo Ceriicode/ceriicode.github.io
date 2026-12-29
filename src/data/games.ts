@@ -228,6 +228,40 @@ export const GAMES_CATALOG: GameEntry[] = [
 
   // --- 3. ITCH.IO (CANLI WEB / INDIE OYUNLAR) ---
   {
+    id: 'itch-kirkinci-gece',
+    title: { tr: 'Kırkıncı Gece (The Fortieth Night)', en: 'The Fortieth Night' },
+    genre: { tr: 'Uzun Soluklu Hikâyeli Korku · Bulmaca', en: 'Story-Driven Horror · Puzzle' },
+    summary: {
+      tr: '20 bölüm, 13 özgün bulmaca, 3 farklı son ve TR/EN seslendirmeyle ailesini kurtarmaya çalışan bir babanın hikâyesi.',
+      en: 'A 20-chapter, 3-ending voiced narrative horror with 13 handcrafted puzzles centered on rescuing a lost family.',
+    },
+    platform: 'itch',
+    storeLabel: { tr: "itch.io'da Oyna", en: 'Play on itch.io' },
+    status: 'live',
+    href: 'https://ceriicode.itch.io/the-fortieth-night',
+    imageDesktop: './catalog/itch-kirkinci-gece-desktop.jpg',
+    imageMobile: './catalog/itch-kirkinci-gece-mobile.jpg',
+    tags: ['TR / EN Sesli', '20 Bölüm', '3 Son'],
+    year: '2026',
+  },
+  {
+    id: 'itch-sekiz-lamba',
+    title: { tr: 'Sekiz Lamba (Eight Lamps)', en: 'Eight Lamps' },
+    genre: { tr: 'Atmosferik Korku · Sesli Anlatı', en: 'Atmospheric Horror · Voiced' },
+    summary: {
+      tr: '12 bölümlük karanlık bir fener yolculuğu; tüm replikleri seslendirilmiş, gerilimi yükselen bağımsız korku yapımı.',
+      en: 'A 12-chapter fully voiced atmospheric horror journey built around dimming lanterns and escalating dread.',
+    },
+    platform: 'itch',
+    storeLabel: { tr: "itch.io'da Oyna", en: 'Play on itch.io' },
+    status: 'live',
+    href: 'https://ceriicode.itch.io/eight-lamps',
+    imageDesktop: './catalog/itch-sekiz-lamba-desktop.jpg',
+    imageMobile: './catalog/itch-sekiz-lamba-mobile.jpg',
+    tags: ['Tam Sesli', '12 Bölüm', 'v1.1.1'],
+    year: '2026',
+  },
+  {
     id: 'itch-ocak',
     title: { tr: 'Ocak Sönmesin (Keep the Hearth Lit)', en: 'Keep the Hearth Lit' },
     genre: { tr: 'Cozy Korku · Aksiyon · Gizem', en: 'Cozy Horror · Action · Mystery' },
