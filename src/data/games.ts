@@ -293,21 +293,6 @@ export const GAMES_CATALOG: GameEntry[] = [
     year: '2026',
   },
   {
-    id: 'special-anneme',
-    title: { tr: 'Anneme Mektup', en: 'Letter to My Mom' },
-    genre: { tr: 'Özel Gün · Aile & Mektup', en: 'Special Occasion · Family Keepsake' },
-    summary: {
-      tr: 'Anne sevgisini zamansız bir dijital mektup ve zarif animasyonlarla yaşatan özel hediye sitesi.',
-      en: 'A warm, animated digital letter website crafted as a permanent tribute for Mom.',
-    },
-    platform: 'special',
-    storeLabel: { tr: 'Deneyimi Aç', en: 'Open Keepsake' },
-    status: 'live',
-    href: 'https://ceriicode.github.io/Benden-Anneme/',
-    tags: ['Özel Gün', 'Mektup', 'Web'],
-    year: '2026',
-  },
-  {
     id: 'special-tugra-2',
     title: { tr: 'Tuğra: Son Vapur', en: 'Tuğra: The Last Ferry' },
     genre: { tr: 'Kişiye Özel Oyun · Macera', en: 'Personalized Game · Adventure' },

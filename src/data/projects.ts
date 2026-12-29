@@ -377,8 +377,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Bespoke Personal Games & Special Occasion Sites',
     },
     subtitle: {
-      tr: 'Yıldönümü, Anneler Günü ve sevdiklerin/çocukların adını taşıyan, tek linkle anında oynanan kalıcı hediye deneyimleri',
-      en: 'Custom interactive anniversary sites, Mother’s Day keepsakes & personalized browser games made to order',
+      tr: 'Yıldönümü, doğum günü ve sevdiklerin/çocukların adını taşıyan, tek linkle anında oynanan kalıcı hediye deneyimleri',
+      en: 'Custom interactive anniversary & celebration sites plus personalized browser games made to order',
     },
     category: 'special',
     year: '2026',
@@ -397,8 +397,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Bespoke Design, Storytelling & Interactive Engineering',
     },
     summary: {
-      tr: 'Sıradan hediyeler yerine, sevdiklerinizin adını, hikâyesini ve hayal dünyasını taşıyan tamamen özgün web deneyimleri ve oynanabilir mini oyunlar. Evlilik yıldönümü sitelerinden (Ezgi’nin Kalp Yolculuğu), Anneler Günü anı mektuplarına (Anneme Mektup) ve çocuklara özel adlarıyla yazılmış oyunlara (Tuğra, Selim, Kuzey, İso) kadar hepsi tek linkle her cihazda anında açılır.',
-      en: 'Instead of ordinary gifts, bespoke playable keepsakes carrying a loved one’s name, story, and imagination—from anniversary journeys and Mother’s Day interactive letters to custom-built games starring kids by name, accessible instantly via a permanent web link.',
+      tr: 'Sıradan hediyeler yerine, sevdiklerinizin adını, hikâyesini ve hayal dünyasını taşıyan tamamen özgün web deneyimleri ve oynanabilir mini oyunlar. Evlilik yıldönümü sitelerinden (Ezgi’nin Kalp Yolculuğu) çocuklara özel adlarıyla yazılmış oyunlara (Tuğra, Selim, Kuzey, İso) kadar hepsi tek linkle her cihazda anında açılır.',
+      en: 'Instead of ordinary gifts, bespoke playable keepsakes carrying a loved one’s name, story, and imagination—from interactive anniversary journeys to custom-built games starring kids by name, accessible instantly via a permanent web link.',
     },
     challenge: {
       tr: 'Hiçbir teknik bilgi veya uygulama indirmesi gerektirmeden, yalnızca WhatsApp’tan gönderilen tek bir bağlantıyla açılan; hem telefonda hem bilgisayarda duygusal ve unutulmaz etki bırakan kalıcı hediyeler tasarlamak.',
@@ -410,13 +410,13 @@ export const PROJECTS: ProjectItem[] = [
     },
     highlights: {
       tr: [
-        'Özel gün hediye siteleri: Ezgi’nin Kalp Yolculuğu (Yıldönümü) ve Anneme Mektup',
+        'Özel gün hediye siteleri: Ezgi’nin Kalp Yolculuğu (Yıldönümü) ve kutlama deneyimleri',
         'Çocuklara ve sevdiklere adıyla özel oyunlar: Tuğra, Selim, Kuzey ve İso için özgün yapımlar',
         'İndirme yok, kurulum yok: tek linkle telefon ve bilgisayarda saniyeler içinde açılır',
         'Aşağıdaki katalogun “Özel Günler & Kişiye Özel” sekmesinden hepsi canlı incelenebilir',
       ],
       en: [
-        'Special occasion keepsakes: Ezgi’s Heart Journey (Anniversary) & Letter to My Mom',
+        'Special occasion keepsakes: Ezgi’s Heart Journey (Anniversary) & custom celebration sites',
         'Personalized games built by name for Tuğra, Selim, Kuzey, and İso',
         'Zero downloads or setup—opens instantly on mobile and desktop from a single link',
         'Every live example can be played right below under the Custom & Occasions tab',
