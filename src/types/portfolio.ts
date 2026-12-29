@@ -5,7 +5,7 @@ export interface LocalizedText {
   en: string;
 }
 
-export type ProjectCategory = 'web' | 'ai' | 'game' | 'mobile';
+export type ProjectCategory = 'web' | 'ai' | 'game' | 'mobile' | 'special';
 
 export type ProjectArtworkVariant =
   | 'architecture'
@@ -13,13 +13,22 @@ export type ProjectArtworkVariant =
   | 'notary'
   | 'audit'
   | 'engine'
-  | 'mobile';
+  | 'mobile'
+  | 'special';
 
 export type ProjectStatus = 'live' | 'in-progress' | 'showcase-slot';
 
 export interface ProjectMetric {
   label: LocalizedText;
   value: string;
+}
+
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  aspect: 'landscape' | 'portrait';
+  duration: string;
+  title?: LocalizedText;
 }
 
 export interface ProjectItem {
@@ -32,8 +41,10 @@ export interface ProjectItem {
   year: string;
   status: ProjectStatus;
   featured?: boolean;
-  /** İsteğe bağlı gerçek ekran görüntüsü veya kapak görseli yolu (örn. "/projects/proje-1.webp") */
+  /** İsteğe bağlı gerçek ekran görüntüsü veya kapak görseli yolu */
   image?: string;
+  /** İsteğe bağlı cinetic-studio / tanıtım videosu */
+  video?: ProjectVideo;
   artworkVariant: ProjectArtworkVariant;
   accentColor: string;
   role: LocalizedText;
@@ -54,7 +65,7 @@ export interface ProjectItem {
   };
 }
 
-export type GamePlatform = 'mobile' | 'itch';
+export type GamePlatform = 'mobile' | 'itch' | 'special';
 
 export interface GameEntry {
   id: string;
@@ -65,6 +76,7 @@ export interface GameEntry {
   storeLabel: LocalizedText;
   status: 'live' | 'ios-prep';
   href?: string;
+  video?: ProjectVideo;
   tags: string[];
   year: string;
 }

@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, FolderCode, LayoutGrid, List } from 'lucide-react';
+import { ArrowUpRight, FolderCode, LayoutGrid, List, Play } from 'lucide-react';
 import type { Locale, ProjectCategory, ProjectItem } from '../types/portfolio';
 import { UI_COPY } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { ProjectArtwork } from './ProjectArtwork';
 import { GamesCatalog } from './GamesCatalog';
+import type { ActiveVideoState } from './VideoShowcaseModal';
 
 interface ProjectsSectionProps {
   locale: Locale;
   onSelectProject: (project: ProjectItem) => void;
+  onPlayVideo: (video: ActiveVideoState) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -18,13 +20,18 @@ type ViewMode = 'grid' | 'index';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function ProjectsSection({ locale, onSelectProject, onNotify }: ProjectsSectionProps) {
+export function ProjectsSection({
+  locale,
+  onSelectProject,
+  onPlayVideo,
+  onNotify,
+}: ProjectsSectionProps) {
   const copy = UI_COPY[locale].work;
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  const categories: CategoryFilter[] = ['all', 'web', 'ai', 'game', 'mobile'];
+  const categories: CategoryFilter[] = ['all', 'web', 'ai', 'mobile', 'game', 'special'];
 
   const filtered = useMemo(() => {
     if (category === 'all') return PROJECTS;
@@ -130,7 +137,7 @@ export function ProjectsSection({ locale, onSelectProject, onNotify }: ProjectsS
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.55, delay: idx * 0.06, ease: EASE }}
+                  transition={{ duration: 0.55, delay: idx * 0.05, ease: EASE }}
                   onClick={() => onSelectProject(project)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -154,8 +161,8 @@ export function ProjectsSection({ locale, onSelectProject, onNotify }: ProjectsS
                     />
 
                     {/* Top badges overlay */}
-                    <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-                      <span className="rounded-full border border-[#f4f0e8]/14 bg-[#09090b]/78 px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-[#f4f0e8] backdrop-blur-md">
+                    <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-[#f4f0e8]/14 bg-[#09090b]/82 px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-[#f4f0e8] backdrop-blur-md">
                         {project.index} / {copy.categories[project.category].toUpperCase()}
                       </span>
 
@@ -171,6 +178,28 @@ export function ProjectsSection({ locale, onSelectProject, onNotify }: ProjectsS
                         {copy.statusLabels[project.status]}
                       </span>
                     </div>
+
+                    {/* Promo Film Quick Play Pill */}
+                    {project.video && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onPlayVideo({
+                            title: project.title[locale],
+                            subtitle: copy.watchFilm,
+                            video: project.video!,
+                          });
+                        }}
+                        className="absolute bottom-4 left-4 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#d89b5b]/55 bg-[#09090b]/88 px-3.5 py-1.5 text-xs font-medium text-[#f4f0e8] shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all hover:scale-[1.03] hover:bg-[#d89b5b] hover:text-[#09090b]"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                        <span>{copy.watchFilm}</span>
+                        <span className="font-mono-tech text-[10px] opacity-75">
+                          {project.video.duration}
+                        </span>
+                      </button>
+                    )}
                   </div>
 
                   {/* Card Body */}
@@ -191,7 +220,6 @@ export function ProjectsSection({ locale, onSelectProject, onNotify }: ProjectsS
                     </div>
 
                     <div className="mt-7 border-t border-[#f4f0e8]/8 pt-5">
-                      {/* Tech stack tags */}
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap gap-1.5">
                           {project.stack.slice(0, 4).map((tech) => (
@@ -219,7 +247,6 @@ export function ProjectsSection({ locale, onSelectProject, onNotify }: ProjectsS
               transition={{ duration: 0.35, ease: EASE }}
               className="mt-14 overflow-hidden rounded-2xl border border-[#f4f0e8]/10 bg-[#101014]"
             >
-              {/* Table Header */}
               <div className="hidden grid-cols-12 border-b border-[#f4f0e8]/10 bg-[#0d0d11] px-6 py-3.5 font-mono-tech text-[10px] tracking-[0.2em] text-[#65625b] uppercase md:grid">
                 <div className="col-span-1">{copy.tableCols.index}</div>
                 <div className="col-span-4">{copy.tableCols.project}</div>
@@ -287,10 +314,9 @@ export function ProjectsSection({ locale, onSelectProject, onNotify }: ProjectsS
           )}
         </AnimatePresence>
 
-        {/* Published Games Catalog — Mobile (Google Play / iOS) & Web (itch.io) */}
-        <GamesCatalog locale={locale} onNotify={onNotify} />
+        {/* Published Games & Custom Occasions Catalog */}
+        <GamesCatalog locale={locale} onNotify={onNotify} onPlayVideo={onPlayVideo} />
 
-        {/* Clean architectural slot-readiness strip only if showcase slots exist */}
         {hasShowcaseSlots && copy.slotNoticeTitle && (
           <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-[#f4f0e8]/14 bg-[#0d0d11]/70 px-6 py-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3.5">

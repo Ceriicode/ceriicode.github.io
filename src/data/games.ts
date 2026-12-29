@@ -2,9 +2,12 @@ import type { GameEntry } from '../types/portfolio';
 
 /**
  * ============================================================================
- * YAYIMLANAN OYUN KATALOĞU — GOOGLE PLAY (MOBİL), iOS & ITCH.IO
+ * YAYIMLANAN OYUN & ÖZEL DENEYİM KATALOĞU
+ * - Mobil (Google Play & iOS) — fragman videolarıyla birlikte
+ * - Web (itch.io)
+ * - Özel Günler & Kişiye Özel Oyunlar (GitHub Pages canlı)
+ * Not: Sitede sabit oyun sayısı yazılmaz (Kisisel-Site/Kurallar.md).
  * ============================================================================
- * Tüm bağlantılar doğrudan doğrulanmış canlı mağaza ve itch.io sayfalarıdır.
  */
 export const GAMES_CATALOG: GameEntry[] = [
   // --- MOBİL (GOOGLE PLAY YAYINDA + iOS HAZIRLIKTA) ---
@@ -20,6 +23,12 @@ export const GAMES_CATALOG: GameEntry[] = [
     storeLabel: { tr: "Google Play'de Aç", en: 'Open on Google Play' },
     status: 'live',
     href: 'https://play.google.com/store/apps/details?id=com.ceriicode.mira',
+    video: {
+      src: './videos/mira.mp4',
+      poster: './videos/mira.jpg',
+      aspect: 'landscape',
+      duration: '0:21',
+    },
     tags: ['Android', 'iOS Yakında', 'Reklamsız'],
     year: '2026',
   },
@@ -35,6 +44,12 @@ export const GAMES_CATALOG: GameEntry[] = [
     storeLabel: { tr: "Google Play'de Aç", en: 'Open on Google Play' },
     status: 'live',
     href: 'https://play.google.com/store/apps/details?id=com.ceriicode.seskoprusu',
+    video: {
+      src: './videos/ses-koprusu.mp4',
+      poster: './videos/ses-koprusu.jpg',
+      aspect: 'landscape',
+      duration: '0:21',
+    },
     tags: ['Android', 'iOS Yakında', 'İnternetsiz'],
     year: '2026',
   },
@@ -43,14 +58,20 @@ export const GAMES_CATALOG: GameEntry[] = [
     title: { tr: 'Tatlı Terazi: Toplama Oyunu', en: 'Sweet Scale: Math Balance' },
     genre: { tr: 'Eğitici · Matematik (5–8 Yaş)', en: 'Educational · Arithmetic (Ages 5–8)' },
     summary: {
-      tr: 'Pastanede teraziyi dengeleyerek toplama ve çıkarmayı öğreten, 30 bölümlü Türkçe sesli anlatımlı oyun.',
-      en: '30-level narrated math balance game teaching addition and subtraction in a cozy bakery setting.',
+      tr: 'Pastanede teraziyi dengeleyerek toplama ve çıkarmayı öğreten, Türkçe sesli anlatımlı çocuk oyunu.',
+      en: 'Narrated math balance game teaching addition and subtraction in a cozy bakery setting.',
     },
     platform: 'mobile',
     storeLabel: { tr: "Google Play'de Aç", en: 'Open on Google Play' },
     status: 'live',
     href: 'https://play.google.com/store/apps/details?id=com.ceriicode.tatliterazi',
-    tags: ['Android', 'iOS Yakında', '30 Bölüm'],
+    video: {
+      src: './videos/tatli-terazi.mp4',
+      poster: './videos/tatli-terazi.jpg',
+      aspect: 'landscape',
+      duration: '0:21',
+    },
+    tags: ['Android', 'iOS Yakında', 'Reklamsız'],
     year: '2026',
   },
   {
@@ -58,28 +79,34 @@ export const GAMES_CATALOG: GameEntry[] = [
     title: { tr: "Rıfkı'nın Dünyası", en: "Riffy's World" },
     genre: { tr: 'Eğitici · Sıfır Atık & Geri Dönüşüm', en: 'Educational · Zero Waste' },
     summary: {
-      tr: 'Rakun Rıfkı ile atıkları doğru geri dönüşüm kutusuna ayırıp gri dünyayı yeniden renklendiren 20 bölümlük macera.',
-      en: 'Sort recyclables with Riffy the raccoon across 20 offline levels to bring color back to a gray world.',
+      tr: 'Rakun Rıfkı ile atıkları doğru geri dönüşüm kutusuna ayırıp gri dünyayı yeniden renklendiren çevrimdışı macera.',
+      en: 'Sort recyclables with Riffy the raccoon across offline levels to bring color back to a gray world.',
     },
     platform: 'mobile',
     storeLabel: { tr: "Google Play'de Aç", en: 'Open on Google Play' },
     status: 'live',
     href: 'https://play.google.com/store/apps/details?id=com.ceriicode.rifki',
-    tags: ['Android', 'iOS Yakında', '20 Bölüm'],
+    video: {
+      src: './videos/rifki.mp4',
+      poster: './videos/rifki.jpg',
+      aspect: 'landscape',
+      duration: '0:23',
+    },
+    tags: ['Android', 'iOS Yakında', 'İnternetsiz'],
     year: '2026',
   },
   {
     id: 'ios-kepri',
     title: { tr: 'Kepri: Güneşi Yuvarla', en: 'Kepri: Roll the Sun' },
-    genre: { tr: 'Arcade · Bulmaca (12 Dil)', en: 'Arcade · Puzzle (12 Languages)' },
+    genre: { tr: 'Arcade · Bulmaca (Çok Dilli)', en: 'Arcade · Puzzle (Multilingual)' },
     summary: {
-      tr: '12 dil desteğiyle hazırlanan, dokunmatik fiziğe dayalı antik güneş yuvarlama oyunu. iOS App Store yayın sürecinde.',
-      en: 'Tactile physics arcade puzzler localized into 12 languages—currently in iOS App Store launch preparation.',
+      tr: 'Çok dilli desteğiyle hazırlanan, dokunmatik fiziğe dayalı antik güneş yuvarlama oyunu. iOS App Store yayın sürecinde.',
+      en: 'Tactile physics arcade puzzler localized across languages—currently in iOS App Store launch preparation.',
     },
     platform: 'mobile',
     storeLabel: { tr: 'App Store · Hazırlıkta', en: 'App Store · In Prep' },
     status: 'ios-prep',
-    tags: ['iOS', '12 Dil', 'v2.3'],
+    tags: ['iOS', 'Çok Dilli', 'v2.3'],
     year: '2026',
   },
   {
@@ -97,20 +124,20 @@ export const GAMES_CATALOG: GameEntry[] = [
     year: '2026',
   },
 
-  // --- ITCH.IO (10 CANLI WEB / INDIE OYUN) ---
+  // --- ITCH.IO (CANLI WEB / INDIE OYUNLAR) ---
   {
     id: 'itch-ocak',
     title: { tr: 'Ocak Sönmesin (Keep the Hearth Lit)', en: 'Keep the Hearth Lit' },
     genre: { tr: 'Cozy Korku · Aksiyon · Gizem', en: 'Cozy Horror · Action · Mystery' },
     summary: {
-      tr: 'Sıcak görünümlü bir kulübenin ardındaki karanlık sırrı çözdüğün, 5 farklı sonlu atmosferik macera.',
-      en: 'A cozy-looking cabin hiding a dark mystery—featuring tense action moments and 5 distinct endings.',
+      tr: 'Sıcak görünümlü bir kulübenin ardındaki karanlık sırrı çözdüğün, çok sonlu atmosferik macera.',
+      en: 'A cozy-looking cabin hiding a dark mystery—featuring tense action moments and multiple endings.',
     },
     platform: 'itch',
     storeLabel: { tr: "itch.io'da Oyna", en: 'Play on itch.io' },
     status: 'live',
     href: 'https://ceriicode.itch.io/keep-the-hearth-lit',
-    tags: ['5 Son', 'Web / Mobil', 'v1.0.1'],
+    tags: ['Çok Sonlu', 'Web / Mobil', 'v1.0.1'],
     year: '2026',
   },
   {
@@ -246,6 +273,158 @@ export const GAMES_CATALOG: GameEntry[] = [
     status: 'live',
     href: 'https://ceriicode.itch.io/sus-night-tape',
     tags: ['Ses Odaklı', 'Korku'],
+    year: '2026',
+  },
+
+  // --- ÖZEL GÜNLER & KİŞİYE ÖZEL OYUNLAR (GITHUB PAGES CANLI) ---
+  {
+    id: 'special-yildonumu',
+    title: { tr: "Ezgi'nin Kalp Yolculuğu", en: "Ezgi's Heart Journey" },
+    genre: { tr: 'Özel Gün · Evlilik Yıldönümü', en: 'Special Occasion · Anniversary' },
+    summary: {
+      tr: 'Evlilik yıldönümü için sıfırdan tasarlanan, etkileşimli anı yolculuğu ve kalıcı web hediyesi.',
+      en: 'A bespoke interactive anniversary journey designed from scratch as a lasting digital keepsake.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Deneyimi Aç', en: 'Open Keepsake' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/yildonumu2026/',
+    tags: ['Özel Gün', 'Yıldönümü', 'Web'],
+    year: '2026',
+  },
+  {
+    id: 'special-anneme',
+    title: { tr: 'Anneme Mektup', en: 'Letter to My Mom' },
+    genre: { tr: 'Özel Gün · Aile & Mektup', en: 'Special Occasion · Family Keepsake' },
+    summary: {
+      tr: 'Anne sevgisini zamansız bir dijital mektup ve zarif animasyonlarla yaşatan özel hediye sitesi.',
+      en: 'A warm, animated digital letter website crafted as a permanent tribute for Mom.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Deneyimi Aç', en: 'Open Keepsake' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/Benden-Anneme/',
+    tags: ['Özel Gün', 'Mektup', 'Web'],
+    year: '2026',
+  },
+  {
+    id: 'special-tugra-2',
+    title: { tr: 'Tuğra: Son Vapur', en: 'Tuğra: The Last Ferry' },
+    genre: { tr: 'Kişiye Özel Oyun · Macera', en: 'Personalized Game · Adventure' },
+    summary: {
+      tr: 'Tuğra’nın adını ve karakterini merkeze alan, doğrudan tarayıcıda açılan özgün macera oyunu.',
+      en: 'A custom-built browser adventure starring Tuğra by name, playable instantly on any device.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Oyunu Aç', en: 'Play Now' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/tugraninoyunu2/',
+    tags: ['Kişiye Özel', 'Macera'],
+    year: '2026',
+  },
+  {
+    id: 'special-tugra-1',
+    title: { tr: 'TUĞRA – Dev Evden Kaçış', en: 'TUĞRA – Escape the Giant House' },
+    genre: { tr: 'Kişiye Özel Oyun · Kaçış', en: 'Personalized Game · Escape' },
+    summary: {
+      tr: 'Dev bir evin odalarında geçen, Tuğra için özel kurgulanmış kaçış ve keşif oyunu.',
+      en: 'An imaginative giant-house escape adventure built specifically for Tuğra.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Oyunu Aç', en: 'Play Now' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/tugraninoyunu/',
+    tags: ['Kişiye Özel', 'Keşif'],
+    year: '2026',
+  },
+  {
+    id: 'special-selim-2',
+    title: { tr: 'Selim: Zombi Avcısı', en: 'Selim: Zombie Hunter' },
+    genre: { tr: 'Kişiye Özel Oyun · Aksiyon', en: 'Personalized Game · Action' },
+    summary: {
+      tr: 'Selim’in kendi adıyla başrolde olduğu, hızlı tempolu tarayıcı aksiyon oyunu.',
+      en: 'Fast-paced custom browser action game with Selim cast as the hero.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Oyunu Aç', en: 'Play Now' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/seliminoyunu2/',
+    tags: ['Kişiye Özel', 'Aksiyon'],
+    year: '2026',
+  },
+  {
+    id: 'special-selim-1',
+    title: { tr: 'Poponu Koru! (Selim ve Yaratıklar)', en: 'Selim & the Monsters' },
+    genre: { tr: 'Kişiye Özel Oyun · Eğlence', en: 'Personalized Game · Arcade' },
+    summary: {
+      tr: 'Selim için esprili ve bol kahkahalı konseptle hazırlanmış kişiye özel arcade oyunu.',
+      en: 'A playful, laugh-out-loud custom arcade game designed personally for Selim.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Oyunu Aç', en: 'Play Now' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/selimveyaratiklar/',
+    tags: ['Kişiye Özel', 'Arcade'],
+    year: '2026',
+  },
+  {
+    id: 'special-kuzey',
+    title: { tr: "Kuzey'in Büyük Koşusu", en: "Kuzey's Great Run" },
+    genre: { tr: 'Kişiye Özel Oyun · Koşu', en: 'Personalized Game · Runner' },
+    summary: {
+      tr: 'Kuzey için özel tasarlanmış, dokunmatik ve klavye destekli tempolu koşu macerası.',
+      en: 'A lively personalized endless runner built for Kuzey with touch and keyboard play.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Oyunu Aç', en: 'Play Now' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/KuzeyinMacerasi/',
+    tags: ['Kişiye Özel', 'Koşu'],
+    year: '2026',
+  },
+  {
+    id: 'special-iso-2',
+    title: { tr: 'Efsane Avcısı', en: 'Legend Hunter' },
+    genre: { tr: 'Kişiye Özel Oyun · Aksiyon', en: 'Personalized Game · Action' },
+    summary: {
+      tr: 'İso için hazırlanan, yükseltme ve aksiyon dolu kişiye özel web oyunu.',
+      en: 'A custom action-adventure browser game created specifically for İso.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Oyunu Aç', en: 'Play Now' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/isonunoyunu2/',
+    tags: ['Kişiye Özel', 'Aksiyon'],
+    year: '2026',
+  },
+  {
+    id: 'special-iso-1',
+    title: { tr: 'Kale Kahramanları', en: 'Castle Heroes' },
+    genre: { tr: 'Kişiye Özel Oyun · Savunma', en: 'Personalized Game · Defense' },
+    summary: {
+      tr: 'İso için kurgulanmış, kahramanlı kale savunma ve strateji web oyunu.',
+      en: 'A custom hero castle-defense browser game designed personally for İso.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Oyunu Aç', en: 'Play Now' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/isonunoyunu/',
+    tags: ['Kişiye Özel', 'Strateji'],
+    year: '2026',
+  },
+  {
+    id: 'special-merge',
+    title: { tr: 'Merge Keep', en: 'Merge Keep' },
+    genre: { tr: 'Web Oyunu · Birleştir & Savun', en: 'Web Game · Merge & Defend' },
+    summary: {
+      tr: 'Tarayıcıda anında oynanan, birlik birleştirme ve kale savunma mekaniklerine dayalı strateji oyunu.',
+      en: 'Instant-play browser merge strategy and keep defense experiment on GitHub Pages.',
+    },
+    platform: 'special',
+    storeLabel: { tr: 'Oyunu Aç', en: 'Play Now' },
+    status: 'live',
+    href: 'https://ceriicode.github.io/MergeGame/',
+    tags: ['Strateji', 'HTML5'],
     year: '2026',
   },
 ];

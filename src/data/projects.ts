@@ -4,10 +4,7 @@ import type { ProjectItem } from '../types/portfolio';
  * ============================================================================
  * PROJE VİTRİNİ — TEK KAYNAK DOSYASI (SINGLE SOURCE OF TRUTH)
  * ============================================================================
- * Mehmet Çakır / Ceriicode gerçek projeleri:
- * - Web & Ürün: RandevuPro, Ajandam
- * - Otomasyon & Denetim: RuhsatQrOtomasyon (Noter QR), Dijital & Mevzuat Denetimi
- * - Mobil & Indie Oyunlar: Google Play Eğitim Serisi, itch.io Koleksiyonu
+ * Not: Sitede sabit oyun sayısı yazılmaz (Kisisel-Site/Kurallar.md).
  * ============================================================================
  */
 export const PROJECTS: ProjectItem[] = [
@@ -27,6 +24,12 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     status: 'live',
     featured: true,
+    video: {
+      src: './videos/randevupro.mp4',
+      poster: './videos/randevupro.jpg',
+      aspect: 'portrait',
+      duration: '0:25',
+    },
     artworkVariant: 'architecture',
     accentColor: '#D89B5B',
     role: {
@@ -47,13 +50,13 @@ export const PROJECTS: ProjectItem[] = [
     },
     highlights: {
       tr: [
-        '5 hazır sektör şablonu (Oto Servis, Oto Yıkama, Berber, Güzellik, Klinik/Sağlık)',
+        'Hazır sektör şablonları (Oto Servis, Oto Yıkama, Berber, Güzellik, Klinik/Sağlık)',
         'PostgreSQL btree_gist ile veritabanı seviyesinde kesin çifte randevu engeli',
         'KVKK uyumlu RLS: ad, telefon, plaka ve işletme PIN verileri dışarıya kapalı',
         'Takip kodu (RND-XXXX), mola/tampon süre, no-show takibi ve PWA desteği',
       ],
       en: [
-        '5 ready-to-launch vertical templates (Auto Service, Detailing, Barber, Salon, Clinic)',
+        'Ready-to-launch vertical templates (Auto Service, Detailing, Barber, Salon, Clinic)',
         'Database-level double-booking prevention via Postgres btree_gist exclusion constraints',
         'Strict KVKK-aligned Row Level Security isolating personal contact and vehicle data',
         'Tracking codes (RND-XXXX), buffer/lunch rules, no-show alerts, and offline PWA support',
@@ -61,7 +64,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     stack: ['JavaScript', 'Supabase', 'PostgreSQL RLS', 'PWA', 'SVG QR'],
     metrics: [
-      { label: { tr: 'Sektör Şablonu', en: 'Verticals' }, value: '5' },
+      { label: { tr: 'Sektör Şablonu', en: 'Verticals' }, value: 'Multi' },
       { label: { tr: 'Çakışma Riski', en: 'Double-Book' }, value: '0%' },
       { label: { tr: 'Sürüm', en: 'Release' }, value: 'v3.0.5' },
     ],
@@ -82,6 +85,12 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     status: 'live',
     featured: true,
+    video: {
+      src: './videos/ajandam.mp4',
+      poster: './videos/ajandam.jpg',
+      aspect: 'landscape',
+      duration: '0:16',
+    },
     artworkVariant: 'planner',
     accentColor: '#C9A46C',
     role: {
@@ -102,13 +111,13 @@ export const PROJECTS: ProjectItem[] = [
     },
     highlights: {
       tr: [
-        'Sürükle-bırak renkli kâğıt panosu, 3 raf, arşiv dolabı ve ses/animasyon hissi',
+        'Sürükle-bırak renkli kâğıt panosu, raflar, arşiv dolabı ve ses/animasyon hissi',
         'Bitmeyen görevlerin sırayı bozmadan ertesi güne otomatik devri ve geri alma',
         'Karşılıklı onaylı arkadaşlık, ortak grup panoları, yorum ve işlem geçmişi',
         'Veritabanı dışı anahtarla mühürlü PIN güvenliği, kurtarma kodu ve Web Push',
       ],
       en: [
-        'Tactile drag-and-drop note board with 3 shelves, archive cabinet, and subtle audio cues',
+        'Tactile drag-and-drop note board with shelves, archive cabinet, and subtle audio cues',
         'Order-preserving automatic task rollover to the next day with quick undo',
         'Mutual-approval friendships, shared group boards, comments, and activity history',
         'Key-sealed PIN protection, recovery codes, offline read mode, and Web Push alerts',
@@ -117,7 +126,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Cloudflare Workers', 'D1 SQLite', 'Web Push', 'PWA', 'PIN Security'],
     metrics: [
       { label: { tr: 'Altyapı', en: 'Runtime' }, value: 'Edge' },
-      { label: { tr: 'Test Paketi', en: 'Test Suite' }, value: '13+' },
+      { label: { tr: 'Güvenlik', en: 'Auth' }, value: 'Sealed PIN' },
       { label: { tr: 'Bildirim', en: 'Alerts' }, value: 'Web Push' },
     ],
   },
@@ -137,6 +146,12 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     status: 'live',
     featured: true,
+    video: {
+      src: './videos/noter-qr.mp4',
+      poster: './videos/noter-qr.jpg',
+      aspect: 'landscape',
+      duration: '0:16',
+    },
     artworkVariant: 'notary',
     accentColor: '#D89B5B',
     role: {
@@ -152,20 +167,20 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Capturing USB QR scanner input globally without interfering with normal typing, shortcuts, or Turkish F-keyboard layouts—while accurately detecting the active browser screen before injecting fields.',
     },
     solution: {
-      tr: 'Ayrı iş parçacığında çalışan v6 düşük seviye klavye kancası (WH_KEYBOARD_LL), Windows UI Automation tabanlı Chrome URL algılayıcı (7 farklı NBS/ARTES akışı), HWID + USB VID/PID donanım lisansı ve sessiz otomatik güncelleme motoru geliştirildi.',
-      en: 'Engineered a dedicated-thread low-level keyboard hook (v6), Windows UI Automation browser context detector covering 7 NBS/ARTES workflows, SHA-256 hardware-bound licensing, and an automated self-updater.',
+      tr: 'Ayrı iş parçacığında çalışan v6 düşük seviye klavye kancası (WH_KEYBOARD_LL), Windows UI Automation tabanlı Chrome URL algılayıcı (NBS/ARTES akışları), HWID + USB VID/PID donanım lisansı ve sessiz otomatik güncelleme motoru geliştirildi.',
+      en: 'Engineered a dedicated-thread low-level keyboard hook (v6), Windows UI Automation browser context detector covering NBS/ARTES workflows, SHA-256 hardware-bound licensing, and an automated self-updater.',
     },
     highlights: {
       tr: [
         'Ruhsat QR (SeriNo-Plaka-TC) ve Noter JSON QR biçimlerini anlık ayrıştırma',
-        'UI Automation ile 7 farklı TNB / NBS / ARTES ekranını tanıma ve yanlış sayfa koruması',
+        'UI Automation ile TNB / NBS / ARTES ekranlarını tanıma ve yanlış sayfa koruması',
         'Q ve F klavyede sıfır yavaşlama, kısayol ve karakter kaybı olmadan çalışma',
         'HWID donanım lisansı, USB okuyucu kısıtı ve uzaktan otomatik güncelleme (v1.0.8)',
       ],
       en: [
         'Real-time parsing of both Vehicle Registration QR and Notary JSON QR payloads',
-        'Windows UI Automation context matching across 7 TNB/NBS/ARTES web workflows',
-        'Zero typing lag across both Q and Turkish F keyboards in live 8-seat notary deployment',
+        'Windows UI Automation context matching across TNB/NBS/ARTES web workflows',
+        'Zero typing lag across both Q and Turkish F keyboards in live notary deployment',
         'Hardware-ID licensing, USB VID/PID validation, and automatic release updates (v1.0.8)',
       ],
     },
@@ -247,6 +262,12 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     status: 'live',
     featured: false,
+    video: {
+      src: './videos/ceriicode-studio.mp4',
+      poster: './videos/ceriicode-studio.jpg',
+      aspect: 'landscape',
+      duration: '0:20',
+    },
     artworkVariant: 'mobile',
     accentColor: '#B8A286',
     role: {
@@ -270,13 +291,13 @@ export const PROJECTS: ProjectItem[] = [
         'Google Play’de canlıda: Mira’nın Baloncukları, Ses Köprüsü, Tatlı Terazi, Rıfkı’nın Dünyası ve büyüyen katalog',
         'Tamamen internetsiz, çocuk güvenli ve sıfır dikkat dağıtıcı reklam deneyimi',
         'iOS App Store için imzalı paketler, çok dilli metinler ve iPhone/iPad ekran setleri hazır',
-        'Aşağıdaki Oyun Kataloğu’ndan her oyunun mağaza sayfasına doğrudan gidilebilir',
+        'Aşağıdaki Oyun Kataloğu’ndan her oyunun fragmanına ve mağaza sayfasına ulaşılabilir',
       ],
       en: [
         'Live on Google Play: Mira’s Bubbles, Sound Bridge, Sweet Scale, Rıfkı’s World, and an expanding lineup',
         '100% offline, child-safe gameplay with zero intrusive ads',
         'Signed iOS App Store builds with localized metadata and iPhone/iPad screenshot suites ready',
-        'Direct store links available right below in the Published Games Catalog',
+        'Direct store links and game trailers available right below in the Games Catalog',
       ],
     },
     stack: ['TypeScript', 'Capacitor', 'Android AAB', 'iOS / Xcode', 'Google Play'],
@@ -345,6 +366,70 @@ export const PROJECTS: ProjectItem[] = [
     ],
     links: {
       itch: 'https://ceriicode.itch.io',
+    },
+  },
+  {
+    id: 'ozel-gunler-kisiye-ozel-oyunlar',
+    index: '07',
+    slug: 'ozel-gunler-ve-kisiye-ozel-oyunlar',
+    title: {
+      tr: 'Kişiye Özel Oyunlar & Özel Gün Siteleri',
+      en: 'Bespoke Personal Games & Special Occasion Sites',
+    },
+    subtitle: {
+      tr: 'Yıldönümü, Anneler Günü ve sevdiklerin/çocukların adını taşıyan, tek linkle anında oynanan kalıcı hediye deneyimleri',
+      en: 'Custom interactive anniversary sites, Mother’s Day keepsakes & personalized browser games made to order',
+    },
+    category: 'special',
+    year: '2026',
+    status: 'live',
+    featured: true,
+    video: {
+      src: './videos/ozel-projeler.mp4',
+      poster: './videos/ozel-projeler.jpg',
+      aspect: 'landscape',
+      duration: '0:15',
+    },
+    artworkVariant: 'special',
+    accentColor: '#E08B7A',
+    role: {
+      tr: 'Özel Tasarım, Hikâye & İnteraktif Yazılım',
+      en: 'Bespoke Design, Storytelling & Interactive Engineering',
+    },
+    summary: {
+      tr: 'Sıradan hediyeler yerine, sevdiklerinizin adını, hikâyesini ve hayal dünyasını taşıyan tamamen özgün web deneyimleri ve oynanabilir mini oyunlar. Evlilik yıldönümü sitelerinden (Ezgi’nin Kalp Yolculuğu), Anneler Günü anı mektuplarına (Anneme Mektup) ve çocuklara özel adlarıyla yazılmış oyunlara (Tuğra, Selim, Kuzey, İso) kadar hepsi tek linkle her cihazda anında açılır.',
+      en: 'Instead of ordinary gifts, bespoke playable keepsakes carrying a loved one’s name, story, and imagination—from anniversary journeys and Mother’s Day interactive letters to custom-built games starring kids by name, accessible instantly via a permanent web link.',
+    },
+    challenge: {
+      tr: 'Hiçbir teknik bilgi veya uygulama indirmesi gerektirmeden, yalnızca WhatsApp’tan gönderilen tek bir bağlantıyla açılan; hem telefonda hem bilgisayarda duygusal ve unutulmaz etki bırakan kalıcı hediyeler tasarlamak.',
+      en: 'Crafting deeply personal, memorable digital keepsakes that require zero app installation—opening immediately from a shared link with full touch and desktop polish.',
+    },
+    solution: {
+      tr: 'Her kişi ve özel gün için sıfırdan senaryo, karakter, müzik/efekt ve mobil uyumlu HTML5 arayüzü kodlanıp GitHub Pages üzerinde kalıcı web bağlantısı olarak yayınlandı.',
+      en: 'Each site or game is authored from scratch with custom themes, characters, responsive touch controls, and hosted as a fast, permanent link on GitHub Pages.',
+    },
+    highlights: {
+      tr: [
+        'Özel gün hediye siteleri: Ezgi’nin Kalp Yolculuğu (Yıldönümü) ve Anneme Mektup',
+        'Çocuklara ve sevdiklere adıyla özel oyunlar: Tuğra, Selim, Kuzey ve İso için özgün yapımlar',
+        'İndirme yok, kurulum yok: tek linkle telefon ve bilgisayarda saniyeler içinde açılır',
+        'Aşağıdaki katalogun “Özel Günler & Kişiye Özel” sekmesinden hepsi canlı incelenebilir',
+      ],
+      en: [
+        'Special occasion keepsakes: Ezgi’s Heart Journey (Anniversary) & Letter to My Mom',
+        'Personalized games built by name for Tuğra, Selim, Kuzey, and İso',
+        'Zero downloads or setup—opens instantly on mobile and desktop from a single link',
+        'Every live example can be played right below under the Custom & Occasions tab',
+      ],
+    },
+    stack: ['HTML5 Canvas', 'Custom UI', 'Responsive Touch', 'Storytelling', 'GitHub Pages'],
+    metrics: [
+      { label: { tr: 'Kurulum', en: 'Install' }, value: 'Zero' },
+      { label: { tr: 'Cihaz', en: 'Devices' }, value: 'Mob & PC' },
+      { label: { tr: 'Hediye', en: 'Format' }, value: '1 Link' },
+    ],
+    links: {
+      live: 'https://ceriicode.github.io/yildonumu2026/',
     },
   },
 ];

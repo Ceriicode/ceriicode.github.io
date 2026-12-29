@@ -5,8 +5,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  Film,
   Gamepad2,
   Github,
+  Play,
   Smartphone,
   X,
 } from 'lucide-react';
@@ -14,12 +16,14 @@ import type { Locale, ProjectItem } from '../types/portfolio';
 import { UI_COPY } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { ProjectArtwork } from './ProjectArtwork';
+import type { ActiveVideoState } from './VideoShowcaseModal';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
   locale: Locale;
   onClose: () => void;
   onSelectProject: (project: ProjectItem) => void;
+  onPlayVideo: (video: ActiveVideoState) => void;
 }
 
 export function ProjectModal({
@@ -27,6 +31,7 @@ export function ProjectModal({
   locale,
   onClose,
   onSelectProject,
+  onPlayVideo,
 }: ProjectModalProps) {
   const copy = UI_COPY[locale].modal;
   const workCopy = UI_COPY[locale].work;
@@ -115,16 +120,58 @@ export function ProjectModal({
               </h2>
               <p className="mt-3 text-base text-[#a19c93]">{project.subtitle[locale]}</p>
 
-              {/* Hero Artwork / Screenshot */}
-              <div className="mt-7 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#f4f0e8]/10">
-                <ProjectArtwork
-                  variant={project.artworkVariant}
-                  accentColor={project.accentColor}
-                  image={project.image}
-                  alt={project.title[locale]}
-                  index={project.index}
-                />
-              </div>
+              {/* Hero Video Player or Architectural Artwork */}
+              {project.video ? (
+                <div className="mt-7 overflow-hidden rounded-2xl border border-[#f4f0e8]/12 bg-black">
+                  <div className="flex items-center justify-between border-b border-[#f4f0e8]/10 bg-[#111116] px-4 py-2.5">
+                    <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.16em] text-[#d89b5b] uppercase">
+                      <Film className="h-3.5 w-3.5" />
+                      <span>
+                        {workCopy.watchFilm} · {project.video.duration}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onPlayVideo({
+                          title: project.title[locale],
+                          subtitle: workCopy.watchFilm,
+                          video: project.video!,
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#d89b5b]/35 bg-[#d89b5b]/12 px-2.5 py-1 text-[11px] text-[#d89b5b] transition-colors hover:bg-[#d89b5b] hover:text-[#09090b]"
+                    >
+                      <Play className="h-3 w-3 fill-current" />
+                      <span>{locale === 'tr' ? 'Sinema Modu' : 'Cinema Mode'}</span>
+                    </button>
+                  </div>
+                  <div className="flex justify-center bg-black">
+                    <video
+                      key={project.video.src}
+                      src={project.video.src}
+                      poster={project.video.poster}
+                      controls
+                      playsInline
+                      preload="none"
+                      className={
+                        project.video.aspect === 'portrait'
+                          ? 'max-h-[460px] w-auto max-w-full bg-black'
+                          : 'aspect-video w-full bg-black'
+                      }
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="mt-7 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#f4f0e8]/10">
+                  <ProjectArtwork
+                    variant={project.artworkVariant}
+                    accentColor={project.accentColor}
+                    image={project.image}
+                    alt={project.title[locale]}
+                    index={project.index}
+                  />
+                </div>
+              )}
 
               {/* Meta & Metrics Strip */}
               <div className="mt-7 grid grid-cols-2 gap-4 rounded-2xl border border-[#f4f0e8]/10 bg-[#111116] p-5 sm:grid-cols-4">

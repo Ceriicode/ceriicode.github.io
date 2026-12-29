@@ -231,6 +231,32 @@ export function ProjectArtwork({
         </svg>
       )}
 
+      {/* 07 · Custom Occasions & Personalized Games */}
+      {variant === 'special' && (
+        <svg viewBox="0 0 640 400" className="h-full w-full" fill="none" aria-hidden="true">
+          <path
+            d="M0 100H640M0 200H640M0 300H640M160 0V400M320 0V400M480 0V400"
+            stroke="#F4F0E8"
+            strokeOpacity="0.045"
+          />
+          <circle cx="320" cy="200" r="126" stroke={accentColor} strokeOpacity="0.18" strokeDasharray="4 6" />
+          <rect x="86" y="88" width="210" height="224" rx="18" fill="#151218" stroke={accentColor} strokeOpacity="0.65" strokeWidth="1.3" />
+          <path d="M138 148L144 134L150 148L164 154L150 160L144 174L138 160L124 154L138 148Z" fill={accentColor} />
+          <rect x="112" y="196" width="138" height="12" rx="3" fill="#F4F0E8" fillOpacity="0.82" />
+          <rect x="112" y="220" width="110" height="7" rx="2" fill="#F4F0E8" fillOpacity="0.25" />
+          <rect x="112" y="256" width="94" height="24" rx="12" fill={accentColor} fillOpacity="0.2" stroke={accentColor} strokeOpacity="0.65" />
+          {/* Right personal game cards stack */}
+          <rect x="334" y="88" width="220" height="102" rx="14" fill="#13131a" stroke="#F4F0E8" strokeOpacity="0.16" />
+          <rect x="356" y="112" width="68" height="8" rx="2" fill={accentColor} fillOpacity="0.8" />
+          <rect x="356" y="132" width="148" height="12" rx="3" fill="#F4F0E8" fillOpacity="0.75" />
+          <rect x="356" y="156" width="112" height="6" rx="2" fill="#F4F0E8" fillOpacity="0.22" />
+          <rect x="334" y="210" width="220" height="102" rx="14" fill="#13131a" stroke={accentColor} strokeOpacity="0.45" />
+          <rect x="356" y="234" width="76" height="8" rx="2" fill="#4ADE80" fillOpacity="0.7" />
+          <rect x="356" y="254" width="156" height="12" rx="3" fill="#F4F0E8" fillOpacity="0.78" />
+          <rect x="356" y="278" width="124" height="6" rx="2" fill="#F4F0E8" fillOpacity="0.22" />
+        </svg>
+      )}
+
       {!compact && (
         <div className="pointer-events-none absolute right-4 bottom-3.5 font-mono-tech text-[10px] tracking-[0.2em] text-[#f4f0e8]/35">
           FIG.{index}

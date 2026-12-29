@@ -14,6 +14,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { CommandPalette } from './components/CommandPalette';
 import { LegalModal } from './components/LegalModal';
 import { PrivacyBanner } from './components/PrivacyBanner';
+import { VideoShowcaseModal, type ActiveVideoState } from './components/VideoShowcaseModal';
 import { Toast } from './components/Toast';
 
 export function App() {
@@ -35,6 +36,7 @@ export function App() {
   });
 
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeVideo, setActiveVideo] = useState<ActiveVideoState | null>(null);
   const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -141,6 +143,7 @@ export function App() {
           <ProjectsSection
             locale={locale}
             onSelectProject={setSelectedProject}
+            onPlayVideo={setActiveVideo}
             onNotify={showToast}
           />
           <DisciplinesSection locale={locale} />
@@ -159,6 +162,13 @@ export function App() {
           locale={locale}
           onClose={() => setSelectedProject(null)}
           onSelectProject={setSelectedProject}
+          onPlayVideo={setActiveVideo}
+        />
+
+        <VideoShowcaseModal
+          active={activeVideo}
+          locale={locale}
+          onClose={() => setActiveVideo(null)}
         />
 
         <LegalModal
@@ -180,7 +190,7 @@ export function App() {
         />
 
         <PrivacyBanner
-          visible={!privacyAck && !legalTab && !selectedProject && !paletteOpen}
+          visible={!privacyAck && !legalTab && !selectedProject && !activeVideo && !paletteOpen}
           locale={locale}
           onAccept={handleAcceptPrivacy}
           onOpenLegal={setLegalTab}
