@@ -93,8 +93,8 @@ export const PROJECTS: ProjectItem[] = [
     video: {
       srcDesktop: './videos/ajandam.mp4',
       srcMobile: './videos/ajandam-mobile.mp4',
-      poster: './projects/ajandam-desktop.jpg',
-      duration: '0:16',
+      poster: './videos/ajandam.jpg',
+      duration: '0:18',
     },
     artworkVariant: 'planner',
     accentColor: '#C9A46C',
