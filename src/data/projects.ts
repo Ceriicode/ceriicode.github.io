@@ -326,6 +326,12 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     status: 'live',
     featured: false,
+    video: {
+      src: './videos/itch-oyunlar.mp4',
+      poster: './videos/itch-oyunlar.jpg',
+      aspect: 'landscape',
+      duration: '0:20',
+    },
     artworkVariant: 'engine',
     accentColor: '#E08B5A',
     role: {
