@@ -240,8 +240,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Mobile Games Series — Google Play & iOS',
     },
     subtitle: {
-      tr: 'Google Play’de yayında 4 reklamsız Türkçe eğitici oyun + App Store (iOS) hazırlığındaki 6 mobil yapım',
-      en: '4 ad-free educational games live on Google Play plus 6 mobile titles prepared for the iOS App Store',
+      tr: 'Google Play’de yayında reklamsız Türkçe eğitici oyunlar ve App Store (iOS) hazırlığındaki mobil yapımlar',
+      en: 'Ad-free educational games live on Google Play alongside mobile titles prepared for the iOS App Store',
     },
     category: 'mobile',
     year: '2026',
@@ -254,8 +254,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Game Design, Mobile Engineering & Store Publishing',
     },
     summary: {
-      tr: 'Çocuklar için güvenli, reklamsız ve internetsiz çalışan Türkçe eğitici mobil oyunlar (Mira’nın Baloncukları, Ses Köprüsü, Tatlı Terazi, Rıfkı’nın Dünyası) Google Play’de yayında. Ek olarak Kepri ve Pofi Uzayda dahil 6 oyunun iOS App Store paketleri ve çok dilli mağaza varlıkları hazırlandı.',
-      en: 'Safe, offline, ad-free educational mobile games for children (Mira’s Bubbles, Sound Bridge, Sweet Scale, Rıfkı’s World) live on Google Play, alongside 6 Capacitor iOS builds including Kepri and Pofi in Space prepared for App Store launch.',
+      tr: 'Çocuklar için güvenli, reklamsız ve internetsiz çalışan Türkçe eğitici mobil oyunlar (Mira’nın Baloncukları, Ses Köprüsü, Tatlı Terazi, Rıfkı’nın Dünyası) Google Play’de yayında. Ek olarak Kepri ve Pofi Uzayda dahil mobil yapımların iOS App Store paketleri ve çok dilli mağaza varlıkları hazırlandı.',
+      en: 'Safe, offline, ad-free educational mobile games for children (Mira’s Bubbles, Sound Bridge, Sweet Scale, Rıfkı’s World) live on Google Play, alongside Capacitor iOS builds including Kepri and Pofi in Space prepared for App Store launch.',
     },
     challenge: {
       tr: '3–8 yaş arası çocuklar için dikkat dağıtıcı reklamlardan uzak, tamamen çevrimdışı, dokunmatik ergonomisi yüksek ve hem Android hem iPhone/iPad ekranlarına uyumlu oyunlar üretmek.',
@@ -267,22 +267,22 @@ export const PROJECTS: ProjectItem[] = [
     },
     highlights: {
       tr: [
-        '4 oyun Google Play’de canlıda: Mira, Ses Köprüsü, Tatlı Terazi ve Rıfkı’nın Dünyası',
+        'Google Play’de canlıda: Mira’nın Baloncukları, Ses Köprüsü, Tatlı Terazi, Rıfkı’nın Dünyası ve büyüyen katalog',
         'Tamamen internetsiz, çocuk güvenli ve sıfır dikkat dağıtıcı reklam deneyimi',
-        'iOS App Store için 6 imzalı paket, çok dilli metinler ve iPhone/iPad ekran setleri hazır',
+        'iOS App Store için imzalı paketler, çok dilli metinler ve iPhone/iPad ekran setleri hazır',
         'Aşağıdaki Oyun Kataloğu’ndan her oyunun mağaza sayfasına doğrudan gidilebilir',
       ],
       en: [
-        '4 titles live on Google Play: Mira’s Bubbles, Sound Bridge, Sweet Scale, and Rıfkı’s World',
+        'Live on Google Play: Mira’s Bubbles, Sound Bridge, Sweet Scale, Rıfkı’s World, and an expanding lineup',
         '100% offline, child-safe gameplay with zero intrusive ads',
-        '6 signed iOS App Store builds with localized metadata and iPhone/iPad screenshot suites',
+        'Signed iOS App Store builds with localized metadata and iPhone/iPad screenshot suites ready',
         'Direct store links available right below in the Published Games Catalog',
       ],
     },
     stack: ['TypeScript', 'Capacitor', 'Android AAB', 'iOS / Xcode', 'Google Play'],
     metrics: [
-      { label: { tr: 'Google Play', en: 'Google Play' }, value: '4 Live' },
-      { label: { tr: 'iOS Hazırlık', en: 'iOS Builds' }, value: '6 Ready' },
+      { label: { tr: 'Google Play', en: 'Google Play' }, value: 'Live' },
+      { label: { tr: 'iOS', en: 'iOS' }, value: 'Ready' },
       { label: { tr: 'Çevrimdışı', en: 'Offline' }, value: '100%' },
     ],
     links: {
@@ -298,8 +298,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Indie & Narrative Games — itch.io',
     },
     subtitle: {
-      tr: 'Tarayıcıda anında oynanabilen 10 özgün korku, gizem ve macera oyunu (masaüstü, mobil ve oyun kolu destekli)',
-      en: '10 original browser-playable horror, mystery, and narrative adventure games on itch.io',
+      tr: 'Tarayıcıda anında oynanabilen özgün korku, gizem ve macera oyunları (masaüstü, mobil ve oyun kolu destekli)',
+      en: 'Original browser-playable horror, mystery, and narrative adventure games on itch.io',
     },
     category: 'game',
     year: '2026',
@@ -312,8 +312,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Direction, Game Engine, Audio & Publishing',
     },
     summary: {
-      tr: 'Ocak Sönmesin, Kızıl İlmek, İki Kere Çek, Turna ve Kimse Eksik Değil başta olmak üzere itch.io’da herkese açık yayımlanmış 10 bağımsız oyun. Çok sonlu hikâyeler, atmosferik ses tasarımı ve indirmeden tarayıcıda açılan HTML5 performansıyla kurgulandı.',
-      en: 'Ten publicly published indie games on itch.io—including Keep the Hearth Lit, Crimson Knot, Pull Twice, Turna, and No One Is Missing—crafted with branching endings, dense audio atmosphere, and instant browser play.',
+      tr: 'Ocak Sönmesin, Kızıl İlmek, İki Kere Çek, Turna ve Kimse Eksik Değil başta olmak üzere itch.io’da herkese açık yayımlanan büyüyen bağımsız oyun koleksiyonu. Çok sonlu hikâyeler, atmosferik ses tasarımı ve indirmeden tarayıcıda açılan HTML5 performansıyla kurgulandı.',
+      en: 'A growing catalog of publicly published indie games on itch.io—including Keep the Hearth Lit, Crimson Knot, Pull Twice, Turna, and No One Is Missing—crafted with branching endings, dense audio atmosphere, and instant browser play.',
     },
     challenge: {
       tr: 'Hiçbir indirme gerektirmeden tarayıcı içinde sinematik atmosfer, gerilim/hikâye temposu, 60 FPS akıcılık ve hem klavye/fare hem mobil dokunmatik kontrol sağlamak.',
@@ -325,21 +325,21 @@ export const PROJECTS: ProjectItem[] = [
     },
     highlights: {
       tr: [
-        '10 özgün oyun ceriicode.itch.io üzerinde herkese açık ve anında oynanabilir',
-        'Çok sonlu anlatı tasarımları (ör. Ocak Sönmesin 5 son, Kızıl İlmek TR/EN)',
+        'Özgün bağımsız yapımlar ceriicode.itch.io üzerinde herkese açık ve anında oynanabilir',
+        'Çok sonlu anlatı tasarımları (ör. Ocak Sönmesin, Kızıl İlmek TR/EN)',
         'Su altı 1. şahıs sesli korku (İki Kere Çek) ve gece treni 3B gizem (Kimse Eksik Değil)',
         'Aşağıdaki Oyun Kataloğu’ndan tüm oyunlara tek tıkla doğrudan ulaşılabilir',
       ],
       en: [
-        '10 original titles publicly playable right in the browser on ceriicode.itch.io',
-        'Branching multi-ending narratives (5 endings in Keep the Hearth Lit, bilingual Crimson Knot)',
+        'Original indie titles publicly playable right in the browser on ceriicode.itch.io',
+        'Branching multi-ending narratives (Keep the Hearth Lit, bilingual Crimson Knot)',
         'Spans first-person underwater voiced horror (Pull Twice) to 3D mystery (No One Is Missing)',
-        'Direct play links for every single title listed in the Games Catalog below',
+        'Direct play links for every title listed in the Games Catalog below',
       ],
     },
     stack: ['HTML5 Canvas', 'Three.js', 'Web Audio', 'TypeScript', 'itch.io'],
     metrics: [
-      { label: { tr: 'Yayımlanan', en: 'Published' }, value: '10 Games' },
+      { label: { tr: 'Platform', en: 'Platform' }, value: 'itch.io' },
       { label: { tr: 'Kare Hızı', en: 'Frame Rate' }, value: '60 FPS' },
       { label: { tr: 'Oynanış', en: 'Access' }, value: 'Instant' },
     ],

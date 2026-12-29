@@ -14,8 +14,6 @@ export function GamesCatalog({ locale, onNotify }: GamesCatalogProps) {
   const copy = UI_COPY[locale].work;
   const [platform, setPlatform] = useState<GamePlatform>('mobile');
 
-  const mobileCount = GAMES_CATALOG.filter((g) => g.platform === 'mobile').length;
-  const itchCount = GAMES_CATALOG.filter((g) => g.platform === 'itch').length;
   const items = GAMES_CATALOG.filter((g) => g.platform === platform);
 
   return (
@@ -59,13 +57,6 @@ export function GamesCatalog({ locale, onNotify }: GamesCatalogProps) {
             )}
             <Smartphone className="relative z-10 h-3.5 w-3.5" />
             <span className="relative z-10">{copy.gamesTabMobile}</span>
-            <span
-              className={`relative z-10 font-mono-tech text-[10px] ${
-                platform === 'mobile' ? 'text-[#09090b]/70' : 'text-[#65625b]'
-              }`}
-            >
-              ({mobileCount})
-            </span>
           </button>
 
           <button
@@ -86,13 +77,6 @@ export function GamesCatalog({ locale, onNotify }: GamesCatalogProps) {
             )}
             <Gamepad2 className="relative z-10 h-3.5 w-3.5" />
             <span className="relative z-10">{copy.gamesTabItch}</span>
-            <span
-              className={`relative z-10 font-mono-tech text-[10px] ${
-                platform === 'itch' ? 'text-[#09090b]/70' : 'text-[#65625b]'
-              }`}
-            >
-              ({itchCount})
-            </span>
           </button>
         </div>
       </div>
