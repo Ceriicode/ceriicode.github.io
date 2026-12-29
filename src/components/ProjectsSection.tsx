@@ -1,11 +1,19 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, FolderCode, LayoutGrid, List, Play } from 'lucide-react';
+import { ArrowUpRight, LayoutGrid, List, Play } from 'lucide-react';
 import type { Locale, ProjectCategory, ProjectItem } from '../types/portfolio';
 import { UI_COPY } from '../data/site';
 import { PROJECTS } from '../data/projects';
+import { useIsMobile } from '../hooks/useViewport';
 import { ProjectArtwork } from './ProjectArtwork';
 import { GamesCatalog } from './GamesCatalog';
+import {
+  GooglePlayIcon,
+  ItchIoIcon,
+  SecurityShieldBadgeIcon,
+  SpecialSparkIcon,
+  WebAppIcon,
+} from './PlatformIcons';
 import type { ActiveVideoState } from './VideoShowcaseModal';
 
 interface ProjectsSectionProps {
@@ -20,6 +28,23 @@ type ViewMode = 'grid' | 'index';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+function CategoryEmblem({ cat }: { cat: CategoryFilter }) {
+  switch (cat) {
+    case 'web':
+      return <WebAppIcon className="h-4 w-4 shrink-0" />;
+    case 'ai':
+      return <SecurityShieldBadgeIcon className="h-4 w-4 shrink-0" />;
+    case 'mobile':
+      return <GooglePlayIcon className="h-4 w-4 shrink-0" />;
+    case 'game':
+      return <ItchIoIcon className="h-4 w-4 shrink-0" />;
+    case 'special':
+      return <SpecialSparkIcon className="h-4 w-4 shrink-0" />;
+    default:
+      return null;
+  }
+}
+
 export function ProjectsSection({
   locale,
   onSelectProject,
@@ -27,6 +52,7 @@ export function ProjectsSection({
   onNotify,
 }: ProjectsSectionProps) {
   const copy = UI_COPY[locale].work;
+  const isMobile = useIsMobile();
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -37,8 +63,6 @@ export function ProjectsSection({
     if (category === 'all') return PROJECTS;
     return PROJECTS.filter((p) => p.category === category);
   }, [category]);
-
-  const hasShowcaseSlots = PROJECTS.some((p) => p.status === 'showcase-slot');
 
   return (
     <section id="work" className="relative border-t border-[#f4f0e8]/8 py-24 sm:py-32">
@@ -59,9 +83,9 @@ export function ProjectsSection({
             <p className="mt-5 text-base leading-relaxed text-[#a19c93]">{copy.subtitle}</p>
           </div>
 
-          {/* Controls: Category Filter + Grid/Index Toggle */}
+          {/* Distinct Platform-Badged Filter Tabs + View Switch */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#f4f0e8]/10 bg-[#101014] p-1">
+            <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#f4f0e8]/12 bg-[#101014] p-1.5 sm:rounded-full">
               {categories.map((cat) => {
                 const active = category === cat;
                 return (
@@ -69,18 +93,23 @@ export function ProjectsSection({
                     key={cat}
                     type="button"
                     onClick={() => setCategory(cat)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                      active ? 'text-[#09090b]' : 'text-[#a19c93] hover:text-[#f4f0e8]'
+                    className={`relative inline-flex min-h-[38px] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                      active
+                        ? 'text-[#09090b]'
+                        : 'text-[#a19c93] hover:bg-[#f4f0e8]/[0.05] hover:text-[#f4f0e8]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="work-category-pill"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-[#f4f0e8]"
+                        className="absolute inset-0 rounded-full bg-[#f4f0e8] shadow-sm"
                       />
                     )}
-                    <span className="relative z-10">{copy.categories[cat]}</span>
+                    <span className="relative z-10 flex items-center gap-2">
+                      <CategoryEmblem cat={cat} />
+                      <span>{copy.categories[cat]}</span>
+                    </span>
                   </button>
                 );
               })}
@@ -89,12 +118,12 @@ export function ProjectsSection({
             <div
               role="group"
               aria-label="View mode"
-              className="flex items-center rounded-full border border-[#f4f0e8]/10 bg-[#101014] p-1"
+              className="flex items-center rounded-full border border-[#f4f0e8]/12 bg-[#101014] p-1"
             >
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                   viewMode === 'grid'
                     ? 'bg-[#f4f0e8]/12 text-[#f4f0e8]'
                     : 'text-[#65625b] hover:text-[#a19c93]'
@@ -106,7 +135,7 @@ export function ProjectsSection({
               <button
                 type="button"
                 onClick={() => setViewMode('index')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                   viewMode === 'index'
                     ? 'bg-[#f4f0e8]/12 text-[#f4f0e8]'
                     : 'text-[#65625b] hover:text-[#a19c93]'
@@ -130,113 +159,120 @@ export function ProjectsSection({
               transition={{ duration: 0.35, ease: EASE }}
               className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2"
             >
-              {filtered.map((project, idx) => (
-                <motion.article
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.55, delay: idx * 0.05, ease: EASE }}
-                  onClick={() => onSelectProject(project)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onSelectProject(project);
-                    }
-                  }}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${project.title[locale]} — ${copy.openCase}`}
-                  className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#f4f0e8]/10 bg-[#101014] transition-all duration-500 hover:border-[#d89b5b]/45 hover:bg-[#131318] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d89b5b]"
-                >
-                  {/* Visual Stage */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#f4f0e8]/8">
-                    <ProjectArtwork
-                      variant={project.artworkVariant}
-                      accentColor={project.accentColor}
-                      image={project.image}
-                      alt={project.title[locale]}
-                      index={project.index}
-                    />
+              {filtered.map((project, idx) => {
+                const coverImg = isMobile
+                  ? project.imageMobile ?? project.imageDesktop
+                  : project.imageDesktop ?? project.imageMobile;
 
-                    {/* Top badges overlay */}
-                    <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-[#f4f0e8]/14 bg-[#09090b]/82 px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-[#f4f0e8] backdrop-blur-md">
-                        {project.index} / {copy.categories[project.category].toUpperCase()}
-                      </span>
+                return (
+                  <motion.article
+                    key={project.id}
+                    layout
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.55, delay: idx * 0.05, ease: EASE }}
+                    onClick={() => onSelectProject(project)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSelectProject(project);
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${project.title[locale]} — ${copy.openCase}`}
+                    className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#f4f0e8]/10 bg-[#101014] transition-all duration-500 hover:border-[#d89b5b]/55 hover:bg-[#131318] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d89b5b]"
+                  >
+                    {/* Visual Stage — 4:5 vertical on mobile, 16:10 widescreen on PC */}
+                    <div
+                      className={`media-stage-dark relative w-full overflow-hidden border-b border-[#f4f0e8]/8 ${
+                        isMobile ? 'aspect-[4/5]' : 'aspect-[16/10]'
+                      }`}
+                    >
+                      <ProjectArtwork
+                        variant={project.artworkVariant}
+                        accentColor={project.accentColor}
+                        image={coverImg}
+                        alt={project.title[locale]}
+                        index={project.index}
+                      />
 
-                      <span
-                        className={`rounded-full border px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.12em] uppercase backdrop-blur-md ${
-                          project.status === 'live'
-                            ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
-                            : project.status === 'in-progress'
-                              ? 'border-[#d89b5b]/35 bg-[#d89b5b]/15 text-[#d89b5b]'
-                              : 'border-[#f4f0e8]/14 bg-[#09090b]/78 text-[#a19c93]'
-                        }`}
-                      >
-                        {copy.statusLabels[project.status]}
-                      </span>
-                    </div>
-
-                    {/* Promo Film Quick Play Pill */}
-                    {project.video && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onPlayVideo({
-                            title: project.title[locale],
-                            subtitle: copy.watchFilm,
-                            video: project.video!,
-                          });
-                        }}
-                        className="absolute bottom-4 left-4 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#d89b5b]/55 bg-[#09090b]/88 px-3.5 py-1.5 text-xs font-medium text-[#f4f0e8] shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all hover:scale-[1.03] hover:bg-[#d89b5b] hover:text-[#09090b]"
-                      >
-                        <Play className="h-3.5 w-3.5 fill-current" />
-                        <span>{copy.watchFilm}</span>
-                        <span className="font-mono-tech text-[10px] opacity-75">
-                          {project.video.duration}
+                      {/* Top badges overlay */}
+                      <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                        <span className="media-overlay-badge inline-flex items-center gap-1.5 rounded-full border border-[#f4f0e8]/16 bg-[#09090b]/84 px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.14em] text-[#f4f0e8] backdrop-blur-md">
+                          <CategoryEmblem cat={project.category} />
+                          <span>
+                            {project.index} / {copy.categories[project.category].toUpperCase()}
+                          </span>
                         </span>
-                      </button>
-                    )}
-                  </div>
 
-                  {/* Card Body */}
-                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                    <div>
-                      <div className="flex items-start justify-between gap-4">
-                        <h3 className="text-xl font-semibold tracking-[-0.02em] text-[#f4f0e8] transition-colors group-hover:text-[#d89b5b] sm:text-2xl">
-                          {project.title[locale]}
-                        </h3>
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#f4f0e8]/12 text-[#a19c93] transition-all duration-300 group-hover:border-[#d89b5b] group-hover:bg-[#d89b5b] group-hover:text-[#09090b]">
-                          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <span className="media-overlay-badge rounded-full border border-emerald-400/35 bg-[#09090b]/84 px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.12em] text-emerald-300 uppercase backdrop-blur-md">
+                          {copy.statusLabels[project.status]}
                         </span>
                       </div>
 
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#a19c93]">
-                        {project.subtitle[locale]}
-                      </p>
+                      {/* Promo Film Quick Play Pill */}
+                      {project.video && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onPlayVideo({
+                              title: project.title[locale],
+                              subtitle: copy.watchFilm,
+                              video: project.video!,
+                            });
+                          }}
+                          className="media-overlay-badge absolute bottom-4 left-4 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#d89b5b]/60 bg-[#09090b]/88 px-3.5 py-1.5 text-xs font-medium text-[#f4f0e8] shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all hover:scale-[1.03] hover:bg-[#d89b5b] hover:text-[#09090b]"
+                        >
+                          <Play className="h-3.5 w-3.5 fill-current" />
+                          <span>{copy.watchFilm}</span>
+                          <span className="font-mono-tech text-[10px] opacity-80">
+                            {project.video.duration}
+                          </span>
+                        </button>
+                      )}
                     </div>
 
-                    <div className="mt-7 border-t border-[#f4f0e8]/8 pt-5">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.stack.slice(0, 4).map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-md border border-[#f4f0e8]/8 bg-[#09090b]/70 px-2 py-0.5 font-mono-tech text-[11px] text-[#a19c93]"
-                            >
-                              {tech}
-                            </span>
-                          ))}
+                    {/* Card Body */}
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <div className="flex items-start justify-between gap-4">
+                          <h3 className="text-xl font-semibold tracking-[-0.02em] text-[#f4f0e8] transition-colors group-hover:text-[#d89b5b] sm:text-2xl">
+                            {project.title[locale]}
+                          </h3>
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#f4f0e8]/12 text-[#a19c93] transition-all duration-300 group-hover:border-[#d89b5b] group-hover:bg-[#d89b5b] group-hover:text-[#09090b]">
+                            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </span>
                         </div>
-                        <span className="font-mono-tech text-xs text-[#65625b]">{project.year}</span>
+
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#a19c93]">
+                          {project.subtitle[locale]}
+                        </p>
+                      </div>
+
+                      <div className="mt-7 border-t border-[#f4f0e8]/8 pt-5">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-wrap gap-1.5">
+                            {project.stack.slice(0, 4).map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-md border border-[#f4f0e8]/10 bg-[#09090b]/70 px-2 py-0.5 font-mono-tech text-[11px] text-[#a19c93]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="font-mono-tech text-xs text-[#65625b]">
+                            {project.year}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </motion.article>
-              ))}
+                  </motion.article>
+                );
+              })}
             </motion.div>
           ) : (
             <motion.div
@@ -284,8 +320,9 @@ export function ProjectsSection({
                       </div>
 
                       <div className="md:col-span-2">
-                        <span className="inline-flex rounded-full border border-[#f4f0e8]/10 bg-[#09090b] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#a19c93]">
-                          {copy.categories[project.category]}
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f4f0e8]/10 bg-[#09090b] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#a19c93]">
+                          <CategoryEmblem cat={project.category} />
+                          <span>{copy.categories[project.category]}</span>
                         </span>
                       </div>
 
@@ -293,7 +330,7 @@ export function ProjectsSection({
                         {project.stack.slice(0, 3).map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-[#f4f0e8]/8 bg-[#09090b]/70 px-2 py-0.5 font-mono-tech text-[11px] text-[#a19c93]"
+                            className="rounded-md border border-[#f4f0e8]/10 bg-[#09090b]/70 px-2 py-0.5 font-mono-tech text-[11px] text-[#a19c93]"
                           >
                             {tech}
                           </span>
@@ -314,25 +351,8 @@ export function ProjectsSection({
           )}
         </AnimatePresence>
 
-        {/* Published Games & Custom Occasions Catalog */}
+        {/* 4-Tab Prominent Platform Games & Custom Keepsakes Catalog */}
         <GamesCatalog locale={locale} onNotify={onNotify} onPlayVideo={onPlayVideo} />
-
-        {hasShowcaseSlots && copy.slotNoticeTitle && (
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-[#f4f0e8]/14 bg-[#0d0d11]/70 px-6 py-5 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-3.5">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#d89b5b]/30 bg-[#d89b5b]/10 text-[#d89b5b]">
-                <FolderCode className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="text-sm font-medium text-[#f4f0e8]">{copy.slotNoticeTitle}</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#a19c93]">{copy.slotNoticeBody}</p>
-              </div>
-            </div>
-            <span className="shrink-0 rounded-full border border-[#f4f0e8]/10 bg-[#09090b] px-3 py-1 font-mono-tech text-[11px] text-[#d89b5b]">
-              src/data/projects.ts
-            </span>
-          </div>
-        )}
       </div>
     </section>
   );

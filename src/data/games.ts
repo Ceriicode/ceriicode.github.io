@@ -2,15 +2,15 @@ import type { GameEntry } from '../types/portfolio';
 
 /**
  * ============================================================================
- * YAYIMLANAN OYUN & ÖZEL DENEYİM KATALOĞU
- * - Mobil (Google Play & iOS) — fragman videolarıyla birlikte
- * - Web (itch.io)
- * - Özel Günler & Kişiye Özel Oyunlar (GitHub Pages canlı)
- * Not: Sitede sabit oyun sayısı yazılmaz (Kisisel-Site/Kurallar.md).
+ * 4 SEKMELİ YAYIMLANAN OYUN & ÖZEL DENEYİM KATALOĞU
+ * 1. Google Play (Android yayında — yatay PC + dikey Mobil fragmanlarla)
+ * 2. App Store (iOS — yayın hazırlığındaki iPhone & iPad yapımları)
+ * 3. itch.io (Tarayıcıda anında oynanan indie oyunlar)
+ * 4. Özel Günler & Kişiye Özel Oyunlar (GitHub Pages canlı)
  * ============================================================================
  */
 export const GAMES_CATALOG: GameEntry[] = [
-  // --- MOBİL (GOOGLE PLAY YAYINDA + iOS HAZIRLIKTA) ---
+  // --- 1. GOOGLE PLAY (CANLI) ---
   {
     id: 'gp-mira',
     title: { tr: "Mira'nın Baloncukları", en: "Mira's Bubbles" },
@@ -19,17 +19,17 @@ export const GAMES_CATALOG: GameEntry[] = [
       tr: 'Deniz kızı Mira ile baloncuk çizip deniz canlılarını saymayı öğreten, reklamsız ve internetsiz çocuk oyunu.',
       en: 'An ad-free, offline counting game where kids draw bubbles with Mira the mermaid to count sea creatures.',
     },
-    platform: 'mobile',
+    platform: 'google-play',
     storeLabel: { tr: "Google Play'de Aç", en: 'Open on Google Play' },
     status: 'live',
     href: 'https://play.google.com/store/apps/details?id=com.ceriicode.mira',
     video: {
-      src: './videos/mira.mp4',
+      srcDesktop: './videos/mira.mp4',
+      srcMobile: './videos/mira-mobile.mp4',
       poster: './videos/mira.jpg',
-      aspect: 'landscape',
       duration: '0:21',
     },
-    tags: ['Android', 'iOS Yakında', 'Reklamsız'],
+    tags: ['Android', 'Reklamsız', 'İnternetsiz'],
     year: '2026',
   },
   {
@@ -40,17 +40,17 @@ export const GAMES_CATALOG: GameEntry[] = [
       tr: '1. sınıf ANETİL ses gruplarına uyumlu harf taşlarıyla köprü kurup ilk kelimeleri sesli okuma oyunu.',
       en: 'Phonics bridge-building game aligned with first-grade letter progression and voiced word feedback.',
     },
-    platform: 'mobile',
+    platform: 'google-play',
     storeLabel: { tr: "Google Play'de Aç", en: 'Open on Google Play' },
     status: 'live',
     href: 'https://play.google.com/store/apps/details?id=com.ceriicode.seskoprusu',
     video: {
-      src: './videos/ses-koprusu.mp4',
+      srcDesktop: './videos/ses-koprusu.mp4',
+      srcMobile: './videos/ses-koprusu-mobile.mp4',
       poster: './videos/ses-koprusu.jpg',
-      aspect: 'landscape',
       duration: '0:21',
     },
-    tags: ['Android', 'iOS Yakında', 'İnternetsiz'],
+    tags: ['Android', 'İlk Okuma', 'İnternetsiz'],
     year: '2026',
   },
   {
@@ -61,17 +61,17 @@ export const GAMES_CATALOG: GameEntry[] = [
       tr: 'Pastanede teraziyi dengeleyerek toplama ve çıkarmayı öğreten, Türkçe sesli anlatımlı çocuk oyunu.',
       en: 'Narrated math balance game teaching addition and subtraction in a cozy bakery setting.',
     },
-    platform: 'mobile',
+    platform: 'google-play',
     storeLabel: { tr: "Google Play'de Aç", en: 'Open on Google Play' },
     status: 'live',
     href: 'https://play.google.com/store/apps/details?id=com.ceriicode.tatliterazi',
     video: {
-      src: './videos/tatli-terazi.mp4',
+      srcDesktop: './videos/tatli-terazi.mp4',
+      srcMobile: './videos/tatli-terazi-mobile.mp4',
       poster: './videos/tatli-terazi.jpg',
-      aspect: 'landscape',
       duration: '0:21',
     },
-    tags: ['Android', 'iOS Yakında', 'Reklamsız'],
+    tags: ['Android', 'Matematik', 'Reklamsız'],
     year: '2026',
   },
   {
@@ -82,31 +82,33 @@ export const GAMES_CATALOG: GameEntry[] = [
       tr: 'Rakun Rıfkı ile atıkları doğru geri dönüşüm kutusuna ayırıp gri dünyayı yeniden renklendiren çevrimdışı macera.',
       en: 'Sort recyclables with Riffy the raccoon across offline levels to bring color back to a gray world.',
     },
-    platform: 'mobile',
+    platform: 'google-play',
     storeLabel: { tr: "Google Play'de Aç", en: 'Open on Google Play' },
     status: 'live',
     href: 'https://play.google.com/store/apps/details?id=com.ceriicode.rifki',
     video: {
-      src: './videos/rifki.mp4',
+      srcDesktop: './videos/rifki.mp4',
+      srcMobile: './videos/rifki-mobile.mp4',
       poster: './videos/rifki.jpg',
-      aspect: 'landscape',
       duration: '0:23',
     },
-    tags: ['Android', 'iOS Yakında', 'İnternetsiz'],
+    tags: ['Android', 'Sıfır Atık', 'İnternetsiz'],
     year: '2026',
   },
+
+  // --- 2. APP STORE (iOS HAZIRLIK & YAYIN SÜRECİNDE) ---
   {
     id: 'ios-kepri',
     title: { tr: 'Kepri: Güneşi Yuvarla', en: 'Kepri: Roll the Sun' },
     genre: { tr: 'Arcade · Bulmaca (Çok Dilli)', en: 'Arcade · Puzzle (Multilingual)' },
     summary: {
-      tr: 'Çok dilli desteğiyle hazırlanan, dokunmatik fiziğe dayalı antik güneş yuvarlama oyunu. iOS App Store yayın sürecinde.',
-      en: 'Tactile physics arcade puzzler localized across languages—currently in iOS App Store launch preparation.',
+      tr: 'Çok dilli desteğiyle hazırlanan, dokunmatik fiziğe dayalı antik güneş yuvarlama oyunu. iPhone & iPad paketleri hazır.',
+      en: 'Tactile physics arcade puzzler localized across languages—iPhone & iPad release builds ready.',
     },
-    platform: 'mobile',
-    storeLabel: { tr: 'App Store · Hazırlıkta', en: 'App Store · In Prep' },
+    platform: 'app-store',
+    storeLabel: { tr: 'App Store · Yakında', en: 'App Store · Coming Soon' },
     status: 'ios-prep',
-    tags: ['iOS', 'Çok Dilli', 'v2.3'],
+    tags: ['iPhone & iPad', 'Çok Dilli', 'v2.3'],
     year: '2026',
   },
   {
@@ -114,17 +116,97 @@ export const GAMES_CATALOG: GameEntry[] = [
     title: { tr: 'Pofi Uzayda', en: 'Pofi in Space' },
     genre: { tr: 'Dikey Arcade · Mobil', en: 'Vertical Arcade · Mobile' },
     summary: {
-      tr: 'Tek elle oynanan hızlı tempolu dikey uzay macerası. Android ve iOS paketleri hazırlandı, mağaza yayını sürecinde.',
-      en: 'Fast-paced one-handed vertical space arcade with Android and iOS builds prepared for store release.',
+      tr: 'Tek elle oynanan hızlı tempolu dikey uzay macerası. iOS ve Android derlemeleri mağaza yayını için hazırlandı.',
+      en: 'Fast-paced one-handed vertical space arcade with signed iOS and Android builds prepared for store release.',
     },
-    platform: 'mobile',
-    storeLabel: { tr: 'App Store · Hazırlıkta', en: 'App Store · In Prep' },
+    platform: 'app-store',
+    storeLabel: { tr: 'App Store · Yakında', en: 'App Store · Coming Soon' },
     status: 'ios-prep',
-    tags: ['iOS', 'Android', 'Arcade'],
+    tags: ['iPhone & iPad', 'Arcade'],
+    year: '2026',
+  },
+  {
+    id: 'ios-terazi',
+    title: { tr: 'Tatlı Terazi (iOS)', en: 'Sweet Scale (iOS)' },
+    genre: { tr: 'iPhone & iPad · Eğitici', en: 'iPhone & iPad · Educational' },
+    summary: {
+      tr: 'Tatlı Terazi’nin iPhone ve iPad ekranlarına özel imzalı Capacitor iOS sürümü, App Store Connect’te inceleme aşamasında.',
+      en: 'Native-packaged Capacitor iOS edition of Sweet Scale prepared for iPhone and iPad on App Store Connect.',
+    },
+    platform: 'app-store',
+    storeLabel: { tr: 'App Store · Yakında', en: 'App Store · Coming Soon' },
+    status: 'ios-prep',
+    video: {
+      srcDesktop: './videos/tatli-terazi.mp4',
+      srcMobile: './videos/tatli-terazi-mobile.mp4',
+      poster: './videos/tatli-terazi.jpg',
+      duration: '0:21',
+    },
+    tags: ['iPhone & iPad', 'TR / EN'],
+    year: '2026',
+  },
+  {
+    id: 'ios-mira',
+    title: { tr: "Mira'nın Baloncukları (iOS)", en: "Mira's Bubbles (iOS)" },
+    genre: { tr: 'iPhone & iPad · Eğitici', en: 'iPhone & iPad · Educational' },
+    summary: {
+      tr: 'Deniz kızı Mira’nın sayma macerası iPhone ve iPad için reklamsız iOS sürümüyle App Store’a hazırlanıyor.',
+      en: 'Ad-free iPhone and iPad release of Mira’s counting adventure staged for App Store launch.',
+    },
+    platform: 'app-store',
+    storeLabel: { tr: 'App Store · Yakında', en: 'App Store · Coming Soon' },
+    status: 'ios-prep',
+    video: {
+      srcDesktop: './videos/mira.mp4',
+      srcMobile: './videos/mira-mobile.mp4',
+      poster: './videos/mira.jpg',
+      duration: '0:21',
+    },
+    tags: ['iPhone & iPad', 'TR / EN'],
+    year: '2026',
+  },
+  {
+    id: 'ios-rifki',
+    title: { tr: "Rıfkı'nın Dünyası (iOS)", en: "Riffy's World (iOS)" },
+    genre: { tr: 'iPhone & iPad · Sıfır Atık', en: 'iPhone & iPad · Zero Waste' },
+    summary: {
+      tr: 'Sıfır Atık temalı geri dönüşüm oyununun iPhone ve iPad uyumlu, imzalı iOS sürümü yayına hazırlanıyor.',
+      en: 'Signed iOS build of Riffy’s recycling adventure tuned for iPhone and iPad screens.',
+    },
+    platform: 'app-store',
+    storeLabel: { tr: 'App Store · Yakında', en: 'App Store · Coming Soon' },
+    status: 'ios-prep',
+    video: {
+      srcDesktop: './videos/rifki.mp4',
+      srcMobile: './videos/rifki-mobile.mp4',
+      poster: './videos/rifki.jpg',
+      duration: '0:23',
+    },
+    tags: ['iPhone & iPad', 'TR / EN'],
+    year: '2026',
+  },
+  {
+    id: 'ios-ses',
+    title: { tr: 'Ses Köprüsü (iOS)', en: 'Sound Bridge (iOS)' },
+    genre: { tr: 'iPhone & iPad · İlk Okuma', en: 'iPhone & iPad · Early Reading' },
+    summary: {
+      tr: 'ANETİL müfredatına uyumlu ilk okuma oyununun iPhone ve iPad için imzalı iOS paketi hazırlandı.',
+      en: 'Signed iPhone & iPad release of Sound Bridge prepared for the iOS App Store.',
+    },
+    platform: 'app-store',
+    storeLabel: { tr: 'App Store · Yakında', en: 'App Store · Coming Soon' },
+    status: 'ios-prep',
+    video: {
+      srcDesktop: './videos/ses-koprusu.mp4',
+      srcMobile: './videos/ses-koprusu-mobile.mp4',
+      poster: './videos/ses-koprusu.jpg',
+      duration: '0:21',
+    },
+    tags: ['iPhone & iPad', 'Türkçe'],
     year: '2026',
   },
 
-  // --- ITCH.IO (CANLI WEB / INDIE OYUNLAR) ---
+  // --- 3. ITCH.IO (CANLI WEB / INDIE OYUNLAR) ---
   {
     id: 'itch-ocak',
     title: { tr: 'Ocak Sönmesin (Keep the Hearth Lit)', en: 'Keep the Hearth Lit' },
@@ -276,7 +358,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     year: '2026',
   },
 
-  // --- ÖZEL GÜNLER & KİŞİYE ÖZEL OYUNLAR (GITHUB PAGES CANLI) ---
+  // --- 4. ÖZEL GÜNLER & KİŞİYE ÖZEL OYUNLAR (GITHUB PAGES CANLI) ---
   {
     id: 'special-yildonumu',
     title: { tr: "Ezgi'nin Kalp Yolculuğu", en: "Ezgi's Heart Journey" },

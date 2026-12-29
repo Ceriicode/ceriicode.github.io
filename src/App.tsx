@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import type { Locale, ProjectItem } from './types/portfolio';
+import type { Locale, ProjectItem, ResolvedTheme, ThemePreference } from './types/portfolio';
 import { UI_COPY } from './data/site';
 import { LEGAL_COPY, type LegalTab } from './data/legal';
 import { CursorGlow } from './components/CursorGlow';
@@ -26,6 +26,23 @@ export function App() {
       return 'tr';
     }
   });
+
+  const [themePref, setThemePref] = useState<ThemePreference>(() => {
+    try {
+      const saved = window.localStorage.getItem('ceriicode-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // ignore storage restrictions
+    }
+    return 'system';
+  });
+
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  });
+
+  const resolvedTheme: ResolvedTheme = themePref === 'system' ? systemTheme : themePref;
 
   const [privacyAck, setPrivacyAck] = useState<boolean>(() => {
     try {
@@ -70,6 +87,25 @@ export function App() {
     handleSetLocale(locale === 'tr' ? 'en' : 'tr');
   }, [locale, handleSetLocale]);
 
+  const handleToggleTheme = useCallback(() => {
+    const next: ResolvedTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
+    setThemePref(next);
+    try {
+      window.localStorage.setItem('ceriicode-theme', next);
+    } catch {
+      // ignore storage restrictions
+    }
+    const label =
+      next === 'light'
+        ? locale === 'tr'
+          ? 'Aydınlık tema aktif'
+          : 'Light theme active'
+        : locale === 'tr'
+          ? 'Karanlık tema aktif'
+          : 'Dark theme active';
+    showToast(label);
+  }, [resolvedTheme, locale, showToast]);
+
   const handleAcceptPrivacy = useCallback(() => {
     setPrivacyAck(true);
     try {
@@ -82,10 +118,12 @@ export function App() {
   const handleClearLocalData = useCallback(() => {
     try {
       window.localStorage.removeItem('ceriicode-locale');
+      window.localStorage.removeItem('ceriicode-theme');
       window.localStorage.removeItem('ceriicode-privacy-ack');
     } catch {
       // ignore storage restrictions
     }
+    setThemePref('system');
     setPrivacyAck(false);
     showToast(LEGAL_COPY[locale].resetStorageDone);
   }, [locale, showToast]);
@@ -117,6 +155,25 @@ export function App() {
   }, [locale]);
 
   useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onChange = (e: MediaQueryListEvent) => {
+      setSystemTheme(e.matches ? 'light' : 'dark');
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('dark', 'light');
+    root.classList.add(resolvedTheme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', resolvedTheme === 'light' ? '#f6f2ea' : '#09090b');
+    }
+  }, [resolvedTheme]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -134,12 +191,18 @@ export function App() {
 
         <Navbar
           locale={locale}
+          resolvedTheme={resolvedTheme}
+          onToggleTheme={handleToggleTheme}
           onToggleLocale={handleSetLocale}
           onOpenPalette={() => setPaletteOpen(true)}
         />
 
         <main id="main-content" className="relative z-10">
-          <Hero locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
+          <Hero
+            locale={locale}
+            resolvedTheme={resolvedTheme}
+            onOpenPalette={() => setPaletteOpen(true)}
+          />
           <ProjectsSection
             locale={locale}
             onSelectProject={setSelectedProject}
@@ -182,9 +245,11 @@ export function App() {
         <CommandPalette
           open={paletteOpen}
           locale={locale}
+          resolvedTheme={resolvedTheme}
           onClose={() => setPaletteOpen(false)}
           onSelectProject={setSelectedProject}
           onToggleLocale={handleToggleLocale}
+          onToggleTheme={handleToggleTheme}
           onCopyEmail={handleCopyEmail}
           onOpenLegal={setLegalTab}
         />

@@ -1,17 +1,20 @@
 import { useEffect, useRef } from 'react';
+import type { ResolvedTheme } from '../types/portfolio';
 
 interface ArchitecturalCanvasProps {
   caption: string;
+  theme: ResolvedTheme;
 }
 
 /**
  * Interactive minimalist parametric architectural field.
- * Renders crisp hairline contour waves, coordinate axes, and copper focus nodes
- * that subtly warp around the pointer at 60fps.
+ * Adapts palette seamlessly between Obsidian Dark and Swiss Gallery Light themes.
  */
-export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
+export function ArchitecturalCanvas({ caption, theme }: ArchitecturalCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const themeRef = useRef<ResolvedTheme>(theme);
+  themeRef.current = theme;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -32,7 +35,6 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
       y: 0.45,
       targetX: 0.62,
       targetY: 0.45,
-      active: false,
     };
 
     const resize = () => {
@@ -49,11 +51,9 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
       const rect = container.getBoundingClientRect();
       pointer.targetX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       pointer.targetY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-      pointer.active = true;
     };
 
     const onPointerLeave = () => {
-      pointer.active = false;
       pointer.targetX = 0.62;
       pointer.targetY = 0.45;
     };
@@ -71,6 +71,7 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
         time += 0.0085;
       }
 
+      const isLight = themeRef.current === 'light';
       pointer.x += (pointer.targetX - pointer.x) * 0.065;
       pointer.y += (pointer.targetY - pointer.y) * 0.065;
 
@@ -79,28 +80,32 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Background subtle radial atmosphere
+      // Subtle radial glow
       const bgGrad = ctx.createRadialGradient(px, py, 10, px, py, Math.max(width, height) * 0.72);
-      bgGrad.addColorStop(0, 'rgba(216, 155, 91, 0.13)');
-      bgGrad.addColorStop(0.45, 'rgba(216, 155, 91, 0.03)');
-      bgGrad.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      if (isLight) {
+        bgGrad.addColorStop(0, 'rgba(168, 97, 30, 0.14)');
+        bgGrad.addColorStop(0.45, 'rgba(168, 97, 30, 0.04)');
+        bgGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      } else {
+        bgGrad.addColorStop(0, 'rgba(216, 155, 91, 0.13)');
+        bgGrad.addColorStop(0.45, 'rgba(216, 155, 91, 0.03)');
+        bgGrad.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      }
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Architectural registration crosshair lines
-      ctx.strokeStyle = 'rgba(244, 240, 232, 0.055)';
+      // Registration grid
+      ctx.strokeStyle = isLight ? 'rgba(20, 19, 17, 0.06)' : 'rgba(244, 240, 232, 0.055)';
       ctx.lineWidth = 1;
-      const cols = 6;
-      const rows = 5;
-      for (let i = 1; i < cols; i++) {
-        const x = Math.round((width / cols) * i) + 0.5;
+      for (let i = 1; i < 6; i++) {
+        const x = Math.round((width / 6) * i) + 0.5;
         ctx.beginPath();
         ctx.moveTo(x, 0);
         ctx.lineTo(x, height);
         ctx.stroke();
       }
-      for (let j = 1; j < rows; j++) {
-        const y = Math.round((height / rows) * j) + 0.5;
+      for (let j = 1; j < 5; j++) {
+        const y = Math.round((height / 5) * j) + 0.5;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(width, y);
@@ -139,23 +144,35 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
         }
 
         if (isAccent) {
-          ctx.strokeStyle = l === 7 ? 'rgba(216, 155, 91, 0.72)' : 'rgba(216, 155, 91, 0.32)';
-          ctx.lineWidth = l === 7 ? 1.35 : 1;
+          ctx.strokeStyle = isLight
+            ? l === 7
+              ? 'rgba(168, 97, 30, 0.85)'
+              : 'rgba(168, 97, 30, 0.36)'
+            : l === 7
+              ? 'rgba(216, 155, 91, 0.72)'
+              : 'rgba(216, 155, 91, 0.32)';
+          ctx.lineWidth = l === 7 ? 1.4 : 1;
         } else {
-          const alpha = 0.09 + Math.sin(normL * Math.PI) * 0.14;
-          ctx.strokeStyle = `rgba(244, 240, 232, ${alpha.toFixed(3)})`;
+          const alpha = 0.1 + Math.sin(normL * Math.PI) * 0.16;
+          ctx.strokeStyle = isLight
+            ? `rgba(20, 19, 17, ${alpha.toFixed(3)})`
+            : `rgba(244, 240, 232, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.9;
         }
         ctx.stroke();
       }
 
-      // Concentric architectural orbit rings around focus point
-      const ringRadii = [34, 68, 112];
-      ringRadii.forEach((r, idx) => {
+      // Concentric orbit rings
+      [34, 68, 112].forEach((r, idx) => {
         ctx.beginPath();
         ctx.arc(px, py, r, 0, Math.PI * 2);
-        ctx.strokeStyle =
-          idx === 0
+        ctx.strokeStyle = isLight
+          ? idx === 0
+            ? 'rgba(168, 97, 30, 0.5)'
+            : idx === 1
+              ? 'rgba(20, 19, 17, 0.16)'
+              : 'rgba(20, 19, 17, 0.07)'
+          : idx === 0
             ? 'rgba(216, 155, 91, 0.42)'
             : idx === 1
               ? 'rgba(244, 240, 232, 0.12)'
@@ -166,8 +183,8 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
       });
       ctx.setLineDash([]);
 
-      // Focus node core & crosshair
-      ctx.strokeStyle = 'rgba(216, 155, 91, 0.35)';
+      // Focus reticle
+      ctx.strokeStyle = isLight ? 'rgba(168, 97, 30, 0.45)' : 'rgba(216, 155, 91, 0.35)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(px - 14, py);
@@ -178,26 +195,24 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
 
       ctx.beginPath();
       ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#D89B5B';
+      ctx.fillStyle = isLight ? '#A8611E' : '#D89B5B';
       ctx.fill();
 
-      // Floating structural node coordinates
+      // Floating nodes
       const nodes = [
         { u: 0.22, v: 0.28, tag: 'SYS.01' },
-        { u: 0.78, v: 0.24, tag: 'AI.02' },
+        { u: 0.78, v: 0.24, tag: 'SEC.02' },
         { u: 0.34, v: 0.76, tag: 'GAME.03' },
       ];
       ctx.font = '10px "JetBrains Mono", monospace';
       nodes.forEach((n, idx) => {
         const nx = n.u * width + Math.sin(time * 0.9 + idx * 2.1) * 8;
         const ny = n.v * height + Math.cos(time * 0.8 + idx * 1.7) * 6;
-
         ctx.beginPath();
         ctx.arc(nx, ny, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(244, 240, 232, 0.75)';
+        ctx.fillStyle = isLight ? 'rgba(20, 19, 17, 0.78)' : 'rgba(244, 240, 232, 0.75)';
         ctx.fill();
-
-        ctx.fillStyle = 'rgba(244, 240, 232, 0.42)';
+        ctx.fillStyle = isLight ? 'rgba(20, 19, 17, 0.5)' : 'rgba(244, 240, 232, 0.42)';
         ctx.fillText(n.tag, nx + 8, ny + 3);
       });
 
@@ -223,8 +238,7 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
     >
       <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
 
-      {/* Top architectural chrome */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between border-b border-[#f4f0e8]/8 bg-[#09090b]/55 px-4 py-2.5 backdrop-blur-sm">
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between border-b border-[#f4f0e8]/8 bg-[#09090b]/70 px-4 py-2.5 backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-[#d89b5b]" />
           <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#a19c93]">{caption}</span>
@@ -232,8 +246,7 @@ export function ArchitecturalCanvas({ caption }: ArchitecturalCanvasProps) {
         <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#65625b]">60 FPS · CANVAS</span>
       </div>
 
-      {/* Bottom architectural metadata */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[#f4f0e8]/8 bg-[#09090b]/60 px-4 py-2.5 backdrop-blur-sm">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[#f4f0e8]/8 bg-[#09090b]/70 px-4 py-2.5 backdrop-blur-sm">
         <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#a19c93]">
           CERIICODE // ARCHITECTURE
         </span>

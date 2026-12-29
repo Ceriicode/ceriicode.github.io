@@ -153,7 +153,7 @@ export function ManifestoSection({ locale }: ManifestoSectionProps) {
 
           {/* Right: Crisp Vertical Portrait Clip (260px sharp 9:16 frame) */}
           <div className="flex justify-center lg:col-span-4 lg:justify-end">
-            <div className="group relative w-full max-w-[260px] overflow-hidden rounded-2xl border border-[#d89b5b]/30 bg-[#09090b] shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
+            <div className="media-stage-dark group relative w-full max-w-[260px] overflow-hidden rounded-2xl border border-[#d89b5b]/30 bg-[#09090b] shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
               <div className="relative aspect-[9/16] w-full overflow-hidden">
                 <video
                   ref={videoRef}
@@ -176,11 +176,11 @@ export function ManifestoSection({ locale }: ManifestoSectionProps) {
 
                 {/* Top pill */}
                 <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f4f0e8]/14 bg-[#09090b]/72 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.16em] text-[#f4f0e8] backdrop-blur-md">
+                  <span className="media-overlay-badge inline-flex items-center gap-1.5 rounded-full border border-[#f4f0e8]/14 bg-[#09090b]/72 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.16em] text-[#f4f0e8] backdrop-blur-md">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#d89b5b]" />
                     CERIICODE
                   </span>
-                  <span className="rounded-full border border-[#f4f0e8]/12 bg-[#09090b]/72 px-2 py-0.5 font-mono-tech text-[9px] text-[#a19c93] backdrop-blur-md">
+                  <span className="media-overlay-badge rounded-full border border-[#f4f0e8]/12 bg-[#09090b]/72 px-2 py-0.5 font-mono-tech text-[9px] text-[#a19c93] backdrop-blur-md">
                     0:05
                   </span>
                 </div>
@@ -199,7 +199,7 @@ export function ManifestoSection({ locale }: ManifestoSectionProps) {
                           ? 'Sesi kapat'
                           : 'Mute clip'
                     }
-                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#d89b5b]/45 bg-[#09090b]/82 px-3 py-1 text-[11px] font-medium text-[#f4f0e8] backdrop-blur-md transition-colors hover:bg-[#d89b5b] hover:text-[#09090b]"
+                    className="media-overlay-badge inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#d89b5b]/45 bg-[#09090b]/82 px-3 py-1 text-[11px] font-medium text-[#f4f0e8] backdrop-blur-md transition-colors hover:bg-[#d89b5b] hover:text-[#09090b]"
                   >
                     {muted ? (
                       <>
@@ -226,7 +226,7 @@ export function ManifestoSection({ locale }: ManifestoSectionProps) {
                           ? 'Oynat'
                           : 'Play'
                     }
-                    className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[#f4f0e8]/16 bg-[#09090b]/82 text-[#f4f0e8] backdrop-blur-md transition-colors hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                    className="media-overlay-badge flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[#f4f0e8]/16 bg-[#09090b]/82 text-[#f4f0e8] backdrop-blur-md transition-colors hover:border-[#d89b5b] hover:text-[#d89b5b]"
                   >
                     {playing ? (
                       <Pause className="h-3.5 w-3.5" />

@@ -1,5 +1,8 @@
 export type Locale = 'tr' | 'en';
 
+export type ThemePreference = 'system' | 'dark' | 'light';
+export type ResolvedTheme = 'dark' | 'light';
+
 export interface LocalizedText {
   tr: string;
   en: string;
@@ -24,9 +27,11 @@ export interface ProjectMetric {
 }
 
 export interface ProjectVideo {
-  src: string;
+  /** PC / Masaüstü 16:9 yatay video */
+  srcDesktop: string;
+  /** Mobil 9:16 dikey video */
+  srcMobile: string;
   poster: string;
-  aspect: 'landscape' | 'portrait';
   duration: string;
   title?: LocalizedText;
 }
@@ -41,9 +46,10 @@ export interface ProjectItem {
   year: string;
   status: ProjectStatus;
   featured?: boolean;
-  /** İsteğe bağlı gerçek ekran görüntüsü veya kapak görseli yolu */
-  image?: string;
-  /** İsteğe bağlı cinetic-studio / tanıtım videosu */
+  /** Masaüstü (yatay) ve mobil (dikey) gerçek ürün kapak görselleri */
+  imageDesktop?: string;
+  imageMobile?: string;
+  /** Çift oranlı (16:9 PC + 9:16 Mobil) tanıtım videosu */
   video?: ProjectVideo;
   artworkVariant: ProjectArtworkVariant;
   accentColor: string;
@@ -65,7 +71,7 @@ export interface ProjectItem {
   };
 }
 
-export type GamePlatform = 'mobile' | 'itch' | 'special';
+export type GamePlatform = 'google-play' | 'app-store' | 'itch' | 'special';
 
 export interface GameEntry {
   id: string;

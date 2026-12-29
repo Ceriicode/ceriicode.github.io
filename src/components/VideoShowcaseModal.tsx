@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Film, X } from 'lucide-react';
+import { Film, Monitor, Smartphone, X } from 'lucide-react';
 import type { Locale, ProjectVideo } from '../types/portfolio';
+import { useIsMobile } from '../hooks/useViewport';
 
 export interface ActiveVideoState {
   title: string;
@@ -16,6 +17,15 @@ interface VideoShowcaseModalProps {
 }
 
 export function VideoShowcaseModal({ active, locale, onClose }: VideoShowcaseModalProps) {
+  const isMobileViewport = useIsMobile();
+  const [format, setFormat] = useState<'desktop' | 'mobile'>('desktop');
+
+  useEffect(() => {
+    if (active) {
+      setFormat(isMobileViewport ? 'mobile' : 'desktop');
+    }
+  }, [active, isMobileViewport]);
+
   useEffect(() => {
     if (!active) return;
     const prevOverflow = document.body.style.overflow;
@@ -31,7 +41,12 @@ export function VideoShowcaseModal({ active, locale, onClose }: VideoShowcaseMod
     };
   }, [active, onClose]);
 
-  const isPortrait = active?.video.aspect === 'portrait';
+  const isPortrait = format === 'mobile';
+  const currentSrc = active
+    ? isPortrait
+      ? active.video.srcMobile
+      : active.video.srcDesktop
+    : '';
 
   return (
     <AnimatePresence>
@@ -57,11 +72,11 @@ export function VideoShowcaseModal({ active, locale, onClose }: VideoShowcaseMod
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={`relative z-10 flex w-full flex-col overflow-hidden rounded-2xl border border-[#f4f0e8]/14 bg-[#0c0c10] shadow-[0_30px_110px_rgba(0,0,0,0.9)] ${
-              isPortrait ? 'max-w-[440px]' : 'max-w-4xl'
+              isPortrait ? 'max-w-[430px]' : 'max-w-4xl'
             }`}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-[#f4f0e8]/10 bg-[#0c0c10]/95 px-5 py-3.5">
+            {/* Header with Desktop 16:9 / Mobile 9:16 format switch */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f4f0e8]/10 bg-[#0c0c10]/95 px-4 py-3.5 sm:px-5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <Film className="h-4 w-4 shrink-0 text-[#d89b5b]" />
                 <div className="min-w-0">
@@ -73,27 +88,59 @@ export function VideoShowcaseModal({ active, locale, onClose }: VideoShowcaseMod
                   </h2>
                   <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[#a19c93] uppercase">
                     {active.subtitle ? `${active.subtitle} · ` : ''}
-                    {active.video.duration}
+                    {active.video.duration} · {isPortrait ? '9:16 MOBİL' : '16:9 PC'}
                   </p>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label={locale === 'tr' ? 'Videoyu kapat' : 'Close video'}
-                className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#f4f0e8]/12 bg-[#14141a] px-3 py-1.5 text-xs text-[#f4f0e8] transition-colors hover:border-[#d89b5b] hover:text-[#d89b5b]"
-              >
-                <span>{locale === 'tr' ? 'Kapat' : 'Close'}</span>
-                <X className="h-3.5 w-3.5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <div
+                  role="group"
+                  aria-label="Video orientation"
+                  className="flex items-center rounded-full border border-[#f4f0e8]/12 bg-[#14141a] p-0.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setFormat('desktop')}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors ${
+                      !isPortrait
+                        ? 'bg-[#f4f0e8] text-[#09090b]'
+                        : 'text-[#a19c93] hover:text-[#f4f0e8]'
+                    }`}
+                  >
+                    <Monitor className="h-3 w-3" />
+                    <span>PC</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFormat('mobile')}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors ${
+                      isPortrait
+                        ? 'bg-[#f4f0e8] text-[#09090b]'
+                        : 'text-[#a19c93] hover:text-[#f4f0e8]'
+                    }`}
+                  >
+                    <Smartphone className="h-3 w-3" />
+                    <span>{locale === 'tr' ? 'Mobil' : 'Mobile'}</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={locale === 'tr' ? 'Videoyu kapat' : 'Close video'}
+                  className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border border-[#f4f0e8]/12 bg-[#14141a] px-3 py-1 text-xs text-[#f4f0e8] transition-colors hover:border-[#d89b5b] hover:text-[#d89b5b]"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
 
-            {/* Video Stage */}
-            <div className="flex items-center justify-center bg-black">
+            {/* Video Stage (stays deep black in both light and dark themes) */}
+            <div className="media-stage-dark flex items-center justify-center bg-black">
               <video
-                key={active.video.src}
-                src={active.video.src}
+                key={currentSrc}
+                src={currentSrc}
                 poster={active.video.poster}
                 controls
                 autoPlay
@@ -101,8 +148,8 @@ export function VideoShowcaseModal({ active, locale, onClose }: VideoShowcaseMod
                 preload="auto"
                 className={
                   isPortrait
-                    ? 'max-h-[76vh] w-auto max-w-full bg-black'
-                    : 'aspect-video max-h-[76vh] w-full bg-black'
+                    ? 'max-h-[75vh] w-auto max-w-full bg-black'
+                    : 'aspect-video max-h-[75vh] w-full bg-black'
                 }
               />
             </div>

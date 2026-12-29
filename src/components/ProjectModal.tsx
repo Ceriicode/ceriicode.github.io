@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -6,8 +6,8 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Film,
-  Gamepad2,
   Github,
+  Monitor,
   Play,
   Smartphone,
   X,
@@ -15,6 +15,8 @@ import {
 import type { Locale, ProjectItem } from '../types/portfolio';
 import { UI_COPY } from '../data/site';
 import { PROJECTS } from '../data/projects';
+import { useIsMobile } from '../hooks/useViewport';
+import { GooglePlayIcon, ItchIoIcon } from './PlatformIcons';
 import { ProjectArtwork } from './ProjectArtwork';
 import type { ActiveVideoState } from './VideoShowcaseModal';
 
@@ -35,6 +37,24 @@ export function ProjectModal({
 }: ProjectModalProps) {
   const copy = UI_COPY[locale].modal;
   const workCopy = UI_COPY[locale].work;
+  const isMobile = useIsMobile();
+  const [videoMode, setVideoMode] = useState<'desktop' | 'mobile'>(isMobile ? 'mobile' : 'desktop');
+
+  useEffect(() => {
+    setVideoMode(isMobile ? 'mobile' : 'desktop');
+  }, [isMobile, project?.id]);
+
+  const activeVideoSrc = project?.video
+    ? videoMode === 'mobile'
+      ? project.video.srcMobile
+      : project.video.srcDesktop
+    : null;
+  const activeVideoPoster = project?.video ? project.video.poster : undefined;
+  const activeCover = project
+    ? isMobile
+      ? (project.imageMobile ?? project.imageDesktop)
+      : (project.imageDesktop ?? project.imageMobile)
+    : undefined;
 
   const currentIdx = project ? PROJECTS.findIndex((p) => p.id === project.id) : -1;
   const prevProject =
@@ -121,40 +141,70 @@ export function ProjectModal({
               <p className="mt-3 text-base text-[#a19c93]">{project.subtitle[locale]}</p>
 
               {/* Hero Video Player or Architectural Artwork */}
-              {project.video ? (
-                <div className="mt-7 overflow-hidden rounded-2xl border border-[#f4f0e8]/12 bg-black">
-                  <div className="flex items-center justify-between border-b border-[#f4f0e8]/10 bg-[#111116] px-4 py-2.5">
+              {project.video && activeVideoSrc ? (
+                <div className="media-stage-dark mt-7 overflow-hidden rounded-2xl border border-[#f4f0e8]/12 bg-black">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f4f0e8]/10 bg-[#111116] px-4 py-2.5">
                     <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.16em] text-[#d89b5b] uppercase">
                       <Film className="h-3.5 w-3.5" />
                       <span>
                         {workCopy.watchFilm} · {project.video.duration}
                       </span>
                     </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onPlayVideo({
-                          title: project.title[locale],
-                          subtitle: workCopy.watchFilm,
-                          video: project.video!,
-                        })
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#d89b5b]/35 bg-[#d89b5b]/12 px-2.5 py-1 text-[11px] text-[#d89b5b] transition-colors hover:bg-[#d89b5b] hover:text-[#09090b]"
-                    >
-                      <Play className="h-3 w-3 fill-current" />
-                      <span>{locale === 'tr' ? 'Sinema Modu' : 'Cinema Mode'}</span>
-                    </button>
+
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-center rounded-full border border-[#f4f0e8]/14 bg-[#09090b] p-0.5 text-[10px] font-mono-tech">
+                        <button
+                          type="button"
+                          onClick={() => setVideoMode('desktop')}
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 transition-colors ${
+                            videoMode === 'desktop'
+                              ? 'bg-[#d89b5b] text-[#09090b] font-semibold'
+                              : 'text-[#a19c93] hover:text-[#f4f0e8]'
+                          }`}
+                        >
+                          <Monitor className="h-2.5 w-2.5" />
+                          <span>PC</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setVideoMode('mobile')}
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 transition-colors ${
+                            videoMode === 'mobile'
+                              ? 'bg-[#d89b5b] text-[#09090b] font-semibold'
+                              : 'text-[#a19c93] hover:text-[#f4f0e8]'
+                          }`}
+                        >
+                          <Smartphone className="h-2.5 w-2.5" />
+                          <span>{locale === 'tr' ? 'Mobil' : 'Mobile'}</span>
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onPlayVideo({
+                            title: project.title[locale],
+                            subtitle: workCopy.watchFilm,
+                            video: project.video!,
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#d89b5b]/35 bg-[#d89b5b]/12 px-2.5 py-1 text-[11px] text-[#d89b5b] transition-colors hover:bg-[#d89b5b] hover:text-[#09090b]"
+                      >
+                        <Play className="h-3 w-3 fill-current" />
+                        <span>{locale === 'tr' ? 'Sinema Modu' : 'Cinema Mode'}</span>
+                      </button>
+                    </div>
                   </div>
                   <div className="flex justify-center bg-black">
                     <video
-                      key={project.video.src}
-                      src={project.video.src}
-                      poster={project.video.poster}
+                      key={activeVideoSrc}
+                      src={activeVideoSrc}
+                      poster={activeVideoPoster}
                       controls
                       playsInline
                       preload="none"
                       className={
-                        project.video.aspect === 'portrait'
+                        videoMode === 'mobile'
                           ? 'max-h-[460px] w-auto max-w-full bg-black'
                           : 'aspect-video w-full bg-black'
                       }
@@ -162,11 +212,15 @@ export function ProjectModal({
                   </div>
                 </div>
               ) : (
-                <div className="mt-7 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#f4f0e8]/10">
+                <div
+                  className={`mt-7 w-full overflow-hidden rounded-2xl border border-[#f4f0e8]/10 ${
+                    isMobile ? 'aspect-[4/5]' : 'aspect-[16/10]'
+                  }`}
+                >
                   <ProjectArtwork
                     variant={project.artworkVariant}
                     accentColor={project.accentColor}
-                    image={project.image}
+                    image={activeCover}
                     alt={project.title[locale]}
                     index={project.index}
                   />
@@ -215,7 +269,7 @@ export function ProjectModal({
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#f4f0e8] px-4 py-2 text-xs font-semibold text-[#09090b] transition-colors hover:bg-[#d89b5b]"
                     >
-                      <Smartphone className="h-3.5 w-3.5" />
+                      <GooglePlayIcon className="h-3.5 w-3.5" />
                       <span>{copy.playGoogle}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
@@ -238,7 +292,7 @@ export function ProjectModal({
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#d89b5b]/40 bg-[#d89b5b]/12 px-4 py-2 text-xs font-medium text-[#d89b5b] transition-colors hover:bg-[#d89b5b] hover:text-[#09090b]"
                     >
-                      <Gamepad2 className="h-3.5 w-3.5" />
+                      <ItchIoIcon className="h-3.5 w-3.5" />
                       <span>{copy.playItch}</span>
                     </a>
                   )}

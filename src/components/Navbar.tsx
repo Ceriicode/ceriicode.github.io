@@ -1,19 +1,27 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Command, Menu, X } from 'lucide-react';
-import type { Locale } from '../types/portfolio';
+import { Command, Menu, Moon, Sun, X } from 'lucide-react';
+import type { Locale, ResolvedTheme } from '../types/portfolio';
 import { SITE_CONFIG, UI_COPY } from '../data/site';
 import { BrandMark } from './BrandMark';
 
 interface NavbarProps {
   locale: Locale;
+  resolvedTheme: ResolvedTheme;
+  onToggleTheme: () => void;
   onToggleLocale: (next: Locale) => void;
   onOpenPalette: () => void;
 }
 
 const SECTION_IDS = ['work', 'disciplines', 'approach', 'contact'] as const;
 
-export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
+export function Navbar({
+  locale,
+  resolvedTheme,
+  onToggleTheme,
+  onToggleLocale,
+  onOpenPalette,
+}: NavbarProps) {
   const copy = UI_COPY[locale].nav;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -86,6 +94,15 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
     { id: 'contact', href: '#contact', index: '04', label: copy.contact },
   ];
 
+  const themeLabel =
+    resolvedTheme === 'dark'
+      ? locale === 'tr'
+        ? 'Aydınlık temaya geç'
+        : 'Switch to light theme'
+      : locale === 'tr'
+        ? 'Karanlık temaya geç'
+        : 'Switch to dark theme';
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
@@ -95,7 +112,6 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
       }`}
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
-      {/* Skip to content accessibility link */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#f4f0e8] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#09090b]"
@@ -103,7 +119,6 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
         {copy.skipToContent}
       </a>
 
-      {/* Top hairline reading progress indicator */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
@@ -111,7 +126,7 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
       />
 
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-8 lg:px-10">
-        {/* Left: Brand Identity */}
+        {/* Brand Identity */}
         <a
           href="#top"
           className="group flex min-h-[44px] items-center gap-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#d89b5b]"
@@ -130,7 +145,7 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
           </div>
         </a>
 
-        {/* Center: Desktop Architectural Nav with Scroll-Spy */}
+        {/* Center Desktop Nav */}
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {navLinks.map((item) => {
             const isActive = activeSection === item.id;
@@ -158,8 +173,23 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right: Language Switch + Command Palette + Mobile Toggle */}
+        {/* Right Controls: Theme + Language + Command + Mobile Menu */}
         <div className="flex items-center gap-2">
+          {/* Light / Dark Theme Switch */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#f4f0e8]/12 bg-[#101014]/90 text-[#f4f0e8] transition-all hover:border-[#d89b5b]/60 hover:text-[#d89b5b]"
+          >
+            {resolvedTheme === 'dark' ? (
+              <Sun className="h-4 w-4 text-[#d89b5b]" />
+            ) : (
+              <Moon className="h-4 w-4 text-[#a8611e]" />
+            )}
+          </button>
+
           {/* TR / EN Segmented Switch */}
           <div
             role="group"
@@ -190,7 +220,7 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
             })}
           </div>
 
-          {/* ⌘K Command Palette Trigger */}
+          {/* ⌘K Trigger */}
           <button
             type="button"
             onClick={onOpenPalette}
@@ -204,7 +234,7 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
             </kbd>
           </button>
 
-          {/* Mobile Menu Button (44px touch target) */}
+          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -217,7 +247,7 @@ export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Dropdown Navigation */}
+      {/* Mobile Dropdown */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div

@@ -7,11 +7,13 @@ import {
   Copy,
   FolderKanban,
   Globe,
+  Moon,
   Search,
   ShieldCheck,
+  Sun,
   X,
 } from 'lucide-react';
-import type { Locale, ProjectItem } from '../types/portfolio';
+import type { Locale, ProjectItem, ResolvedTheme } from '../types/portfolio';
 import type { LegalTab } from '../data/legal';
 import { SITE_CONFIG, UI_COPY } from '../data/site';
 import { PROJECTS } from '../data/projects';
@@ -19,9 +21,11 @@ import { PROJECTS } from '../data/projects';
 interface CommandPaletteProps {
   open: boolean;
   locale: Locale;
+  resolvedTheme: ResolvedTheme;
   onClose: () => void;
   onSelectProject: (project: ProjectItem) => void;
   onToggleLocale: () => void;
+  onToggleTheme: () => void;
   onCopyEmail: (email: string) => void;
   onOpenLegal: (tab: LegalTab) => void;
 }
@@ -32,16 +36,18 @@ interface PaletteCommand {
   label: string;
   meta?: string;
   keywords: string;
-  icon: 'nav' | 'project' | 'lang' | 'copy' | 'legal' | 'top';
+  icon: 'nav' | 'project' | 'lang' | 'theme' | 'copy' | 'legal' | 'top';
   run: () => void;
 }
 
 export function CommandPalette({
   open,
   locale,
+  resolvedTheme,
   onClose,
   onSelectProject,
   onToggleLocale,
+  onToggleTheme,
   onCopyEmail,
   onOpenLegal,
 }: CommandPaletteProps) {
@@ -112,6 +118,18 @@ export function CommandPalette({
 
     const actionCommands: PaletteCommand[] = [
       {
+        id: 'act-theme',
+        group: 'actions',
+        label: copy.actionTheme,
+        meta: resolvedTheme === 'dark' ? 'LIGHT' : 'DARK',
+        keywords: 'theme tema dark light aydinlik karanlik mode',
+        icon: 'theme',
+        run: () => {
+          onToggleTheme();
+          onClose();
+        },
+      },
+      {
         id: 'act-lang',
         group: 'actions',
         label: copy.actionLang,
@@ -174,7 +192,18 @@ export function CommandPalette({
     ];
 
     return [...navCommands, ...projectCommands, ...actionCommands];
-  }, [locale, navCopy, copy, onClose, onSelectProject, onToggleLocale, onCopyEmail, onOpenLegal]);
+  }, [
+    locale,
+    resolvedTheme,
+    navCopy,
+    copy,
+    onClose,
+    onSelectProject,
+    onToggleLocale,
+    onToggleTheme,
+    onCopyEmail,
+    onOpenLegal,
+  ]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -227,6 +256,12 @@ export function CommandPalette({
         return <FolderKanban className="h-4 w-4" />;
       case 'lang':
         return <Globe className="h-4 w-4" />;
+      case 'theme':
+        return resolvedTheme === 'dark' ? (
+          <Sun className="h-4 w-4" />
+        ) : (
+          <Moon className="h-4 w-4" />
+        );
       case 'copy':
         return <Copy className="h-4 w-4" />;
       case 'legal':

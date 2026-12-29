@@ -12,9 +12,29 @@
     --accent-copper-soft: rgba(216, 155, 91, 0.14);
     --line-subtle: rgba(244, 240, 232, 0.08);
     --line-strong: rgba(244, 240, 232, 0.18);
+    --grid-line: rgba(244, 240, 232, 0.032);
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html.light {
+    --bg-obsidian: #f6f2ea;
+    --bg-surface: #ffffff;
+    --bg-elevated: #ede7dc;
+    --ink-primary: #141311;
+    --ink-secondary: #4c4841;
+    --ink-muted: #767066;
+    --accent-copper: #a8611e;
+    --accent-copper-soft: rgba(168, 97, 30, 0.12);
+    --line-subtle: rgba(20, 19, 17, 0.10);
+    --line-strong: rgba(20, 19, 17, 0.22);
+    --grid-line: rgba(20, 19, 17, 0.045);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   html {
@@ -23,6 +43,7 @@
     color: var(--ink-primary);
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   body {
@@ -35,23 +56,22 @@
 
   ::selection {
     background-color: rgba(216, 155, 91, 0.28);
-    color: #f4f0e8;
+    color: var(--ink-primary);
   }
 
-  /* Custom refined scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: var(--bg-obsidian);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(244, 240, 232, 0.14);
+    background: var(--line-strong);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(216, 155, 91, 0.45);
+    background: var(--accent-copper);
   }
 }
 
@@ -63,39 +83,23 @@
   font-family: var(--font-mono);
 }
 
-/* Subtle architectural coordinate grid overlay */
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(244, 240, 232, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 240, 232, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
-/* Analog micro-grain texture (CSS SVG data URI, zero external requests) */
 .film-grain::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 45;
-  opacity: 0.032;
+  opacity: 0.028;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Subtle horizontal hairline divider */
-.hairline-t {
-  border-top: 1px solid var(--line-subtle);
-}
-
-.hairline-b {
-  border-bottom: 1px solid var(--line-subtle);
-}
-
-.hairline-border {
-  border: 1px solid var(--line-subtle);
-}
-
-/* Editorial link underline reveal */
 .editorial-link {
   position: relative;
 }
@@ -116,6 +120,135 @@
 .editorial-link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* ============================================================================
+   SWISS GALLERY LIGHT THEME — Full high-contrast semantic mapping for html.light
+   Keeps dark media stages (.media-stage-dark) deep obsidian in both themes!
+   ============================================================================ */
+html.light body,
+html.light .bg-\[\#09090b\] {
+  background-color: #f6f2ea !important;
+  color: #141311 !important;
+}
+
+html.light .bg-\[\#070709\] {
+  background-color: #ece6da !important;
+}
+
+html.light .bg-\[\#0a0a0e\],
+html.light .bg-\[\#0b0b0f\],
+html.light .bg-\[\#0c0c10\],
+html.light .bg-\[\#0d0d11\],
+html.light .bg-\[\#0d0d12\],
+html.light .bg-\[\#0e0e12\],
+html.light .bg-\[\#0e0e13\],
+html.light .bg-\[\#0f0f14\],
+html.light .bg-\[\#101014\],
+html.light .bg-\[\#111116\],
+html.light .bg-\[\#121217\],
+html.light .bg-\[\#14141a\],
+html.light .bg-\[\#14141b\],
+html.light .bg-\[\#16161d\] {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-\[\#09090b\]\/86,
+html.light .bg-\[\#09090b\]\/98,
+html.light .bg-\[\#0c0c10\]\/90,
+html.light .bg-\[\#0c0c10\]\/95,
+html.light .bg-\[\#0e0e13\]\/95,
+html.light .bg-\[\#121217\]\/95 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html.light .bg-\[\#101014\]\/80,
+html.light .bg-\[\#101014\]\/90,
+html.light .bg-\[\#09090b\]\/70,
+html.light .bg-\[\#09090b\]\/80,
+html.light .bg-\[\#0e0e12\]\/70 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html.light .from-\[\#121218\] {
+  --tw-gradient-from: #ffffff !important;
+  --tw-gradient-via: #faf7f0 !important;
+  --tw-gradient-to: #f1ebe0 !important;
+}
+
+/* Light theme text hierarchy (WCAG AAA contrast) */
+html.light .text-\[\#f4f0e8\],
+html.light .text-\[\#e8e3da\] {
+  color: #141311 !important;
+}
+
+html.light .text-\[\#d6d1c8\],
+html.light .text-\[\#a19c93\] {
+  color: #4c4841 !important;
+}
+
+html.light .text-\[\#7c7870\],
+html.light .text-\[\#65625b\] {
+  color: #706a60 !important;
+}
+
+html.light .text-\[\#d89b5b\] {
+  color: #a8611e !important;
+}
+
+html.light .text-emerald-300 {
+  color: #047857 !important;
+}
+
+/* Inverted primary CTA & active pills in light mode */
+html.light .bg-\[\#f4f0e8\] {
+  background-color: #141311 !important;
+}
+
+html.light .text-\[\#09090b\] {
+  color: #f6f2ea !important;
+}
+
+/* Subtle architectural borders in light mode */
+html.light [class*="border-\[\#f4f0e8\]"] {
+  border-color: rgba(20, 19, 17, 0.13) !important;
+}
+
+html.light .divide-\[\#f4f0e8\]\/8 > :not(:last-child) {
+  border-color: rgba(20, 19, 17, 0.10) !important;
+}
+
+html.light .bg-\[\#f4f0e8\]\/10 {
+  background-color: rgba(20, 19, 17, 0.10) !important;
+}
+
+html.light .bg-\[\#f4f0e8\]\/\[0\.07\],
+html.light .bg-\[\#f4f0e8\]\/12 {
+  background-color: rgba(20, 19, 17, 0.08) !important;
+}
+
+html.light .hover\:bg-\[\#121218\]:hover,
+html.light .hover\:bg-\[\#131318\]:hover,
+html.light .hover\:bg-\[\#15151c\]:hover,
+html.light .hover\:bg-\[\#16161c\]:hover {
+  background-color: #fcfaf5 !important;
+}
+
+/* Keep dark media overlays crisp on top of dark video/screenshot frames in light mode */
+html.light .media-overlay-badge {
+  background-color: rgba(9, 9, 11, 0.84) !important;
+  color: #f4f0e8 !important;
+  border-color: rgba(244, 240, 232, 0.22) !important;
+}
+
+html.light .media-overlay-badge:hover {
+  background-color: #d89b5b !important;
+  color: #09090b !important;
+}
+
+html.light .media-stage-dark {
+  background-color: #0b0b0f !important;
+  color: #f4f0e8 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

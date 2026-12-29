@@ -105,6 +105,7 @@ export const LEGAL_COPY: Record<
             heading: '2. Kullanılan Yerel Depolama (localStorage) Anahtarları',
             body: [
               'ceriicode-locale (Zorunlu / İşlevsel): Seçtiğiniz Türkçe (tr) veya İngilizce (en) dil tercihini sonraki ziyaretinizde hatırlamak için yalnız kendi tarayıcınızda tutulur; sunucuya gönderilmez.',
+              'ceriicode-theme (Zorunlu / İşlevsel): Seçtiğiniz aydınlık/karanlık/sistem tema tercihini tarayıcınızda saklar.',
               'ceriicode-privacy-ack (Zorunlu / İşlevsel): Alt köşedeki gizlilik bilgilendirme şeridini kapattığınızı hatırlamak için yalnız tarayıcınızda tutulur.',
             ],
           },
@@ -124,9 +125,9 @@ export const LEGAL_COPY: Record<
           'Site, en az ayrıcalık ve sıfır gereksiz dış bağımlılık ilkesiyle güvenlik odaklı olarak yapılandırılmıştır.',
         sections: [
           {
-            heading: '1. Teknik Güvenlik Önlemleri',
+            heading: '1. Teknik Güvenlik Önlemleri (Cloudflare Edge & OWASP)',
             body: [
-              'Üretim dağıtımında sıkı Content-Security-Policy (CSP), Strict-Transport-Security (HSTS), X-Frame-Options: DENY (clickjacking koruması), X-Content-Type-Options: nosniff, Referrer-Policy ve kısıtlayıcı Permissions-Policy (kamera, mikrofon, konum ve izleme API’leri kapalı) başlıkları uygulanır.',
+              'Cloudflare Pages güvenlik mimarisi (functions/_middleware.ts + _headers) ile üretim dağıtımında sıkı Content-Security-Policy (CSP), HSTS, X-Frame-Options: DENY, nosniff, Referrer-Policy, Permissions-Policy ve yalnızca GET/HEAD HTTP metot kısıtı uygulanır.',
               'Tüm dış bağlantılar noopener ve noreferrer korumasıyla yeni sekmede açılır; dinamik HTML enjeksiyonu veya güvensiz eval kullanımı yoktur.',
             ],
           },
@@ -224,6 +225,7 @@ export const LEGAL_COPY: Record<
             heading: '2. Functional Local Storage Keys',
             body: [
               'ceriicode-locale (Essential / Functional): Remembers your TR or EN language selection locally in your browser; never transmitted to any server.',
+              'ceriicode-theme (Essential / Functional): Stores your Light / Dark / System theme preference locally.',
               'ceriicode-privacy-ack (Essential / Functional): Remembers that you dismissed the privacy notice bar.',
             ],
           },

@@ -12,7 +12,7 @@ interface LegalModalProps {
   onClearLocalData: () => void;
 }
 
-const KNOWN_KEYS = ['ceriicode-locale', 'ceriicode-privacy-ack'] as const;
+const KNOWN_KEYS = ['ceriicode-locale', 'ceriicode-theme', 'ceriicode-privacy-ack'] as const;
 
 export function LegalModal({
   activeTab,

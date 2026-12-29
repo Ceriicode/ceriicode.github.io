@@ -1,18 +1,19 @@
 import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
-import type { Locale } from '../types/portfolio';
+import type { Locale, ResolvedTheme } from '../types/portfolio';
 import { SITE_CONFIG, UI_COPY } from '../data/site';
 import { ArchitecturalCanvas } from './ArchitecturalCanvas';
 import { MagneticButton } from './MagneticButton';
 
 interface HeroProps {
   locale: Locale;
+  resolvedTheme: ResolvedTheme;
   onOpenPalette: () => void;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ locale, onOpenPalette }: HeroProps) {
+export function Hero({ locale, resolvedTheme, onOpenPalette }: HeroProps) {
   const copy = UI_COPY[locale].hero;
   const availability = SITE_CONFIG.availability[locale];
 
@@ -122,7 +123,7 @@ export function Hero({ locale, onOpenPalette }: HeroProps) {
             transition={{ duration: 0.95, delay: 0.22, ease: EASE }}
             className="lg:col-span-5"
           >
-            <ArchitecturalCanvas caption={copy.canvasCaption} />
+            <ArchitecturalCanvas caption={copy.canvasCaption} theme={resolvedTheme} />
           </motion.div>
         </div>
 
